@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <script src="../assets/js/admin-guard.js"></script>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Usuarios — Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/admin.css" />
+  <link rel="icon" href="../assets/img/logo-icon.png" type="image/png" />
+</head>
+<body class="admin-body">
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-logo"><img src="../assets/img/logo-icon.png" alt="Logo" /><span>Admin<br/>Panel</span></div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section">Principal</div>
+      <a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a>
+      <a href="products.html"><i class="fas fa-box-open"></i> Productos</a>
+      <a href="orders.html"><i class="fas fa-receipt"></i> Pedidos</a>
+      <a href="users.html" class="active"><i class="fas fa-users"></i> Usuarios</a>
+      <a href="inventory.html"><i class="fas fa-warehouse"></i> Inventario</a>
+      <div class="sidebar-section">Configuración</div>
+      <a href="categories.html"><i class="fas fa-tags"></i> Categorías</a>
+      <a href="reports.html"><i class="fas fa-chart-bar"></i> Reportes</a>
+      <a href="settings.html"><i class="fas fa-cog"></i> Configuración</a>
+      <a href="../index.html"><i class="fas fa-store"></i> Ver Tienda</a>
+    </nav>
+    <div class="sidebar-footer"><a href="../pages/login.html" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a></div>
+  </aside>
+  <main class="admin-main">
+    <header class="admin-topbar">
+      <div class="topbar-left">
+        <button id="sidebarToggle" style="background:none;border:none;cursor:pointer;font-size:1.1rem;color:#5A5A72;padding:4px;"><i class="fas fa-bars"></i></button>
+        <div><h2>Usuarios</h2><div class="breadcrumb-admin">Admin / <span>Usuarios</span></div></div>
+      </div>
+      <div class="topbar-right"><div class="admin-avatar">A</div></div>
+    </header>
+    <div class="admin-content">
+      <div class="stats-grid" style="margin-bottom:20px;">
+        <div class="stat-card"><div class="stat-card-header"><label>Total</label><div class="stat-icon"><i class="fas fa-users"></i></div></div><div class="stat-value">312</div><div class="stat-change up"><i class="fas fa-arrow-up"></i> +24.1%</div></div>
+        <div class="stat-card success"><div class="stat-card-header"><label>Activos</label><div class="stat-icon success"><i class="fas fa-user-check"></i></div></div><div class="stat-value">298</div></div>
+        <div class="stat-card danger"><div class="stat-card-header"><label>Inactivos</label><div class="stat-icon danger"><i class="fas fa-user-slash"></i></div></div><div class="stat-value">14</div></div>
+        <div class="stat-card warning"><div class="stat-card-header"><label>Admins</label><div class="stat-icon warning"><i class="fas fa-user-shield"></i></div></div><div class="stat-value">1</div></div>
+      </div>
+      <div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;justify-content:space-between;">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <div style="position:relative;"><i class="fas fa-search" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#8C8C8C;font-size:.8rem;"></i><input id="searchUser" type="text" placeholder="Buscar usuario..." style="padding:8px 12px 8px 34px;border:2px solid #E2E2EA;border-radius:8px;font-size:.85rem;outline:none;width:220px;" oninput="filterUsers()" /></div>
+          <select id="filterRole" style="padding:8px 14px;border:2px solid #E2E2EA;border-radius:8px;font-size:.85rem;outline:none;" onchange="filterUsers()"><option value="">Todos los roles</option><option value="admin">Admin</option><option value="client">Cliente</option></select>
+        </div>
+        <button class="btn-admin primary" onclick="openUserModal()"><i class="fas fa-user-plus"></i> Nuevo Usuario</button>
+      </div>
+      <div class="admin-card">
+        <div class="admin-card-header"><h3><i class="fas fa-users" style="color:#0D6EBE;margin-right:8px;"></i>Listado de Usuarios</h3></div>
+        <div style="overflow-x:auto;">
+          <table class="admin-table">
+            <thead><tr><th>Usuario</th><th>Rol</th><th>Pedidos</th><th>Registrado</th><th>Estado</th><th>Acciones</th></tr></thead>
+            <tbody id="usersBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal CRUD usuario -->
+  <div id="userModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;align-items:center;justify-content:center;">
+    <div style="background:#fff;border-radius:16px;padding:28px;width:100%;max-width:440px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h3 style="font-family:'Azonix',sans-serif;font-size:.95rem;" id="userModalTitle">Nuevo Usuario</h3>
+        <button onclick="closeUserModal()" style="background:none;border:none;cursor:pointer;font-size:1.2rem;color:#8C8C8C;"><i class="fas fa-times"></i></button>
+      </div>
+      <form id="userForm">
+        <div style="display:grid;gap:14px;">
+          <div><label style="font-size:.8rem;font-weight:600;color:#5A5A72;display:block;margin-bottom:6px;">Nombre *</label><input id="uName" type="text" required style="width:100%;padding:10px;border:2px solid #E2E2EA;border-radius:8px;outline:none;" /></div>
+          <div><label style="font-size:.8rem;font-weight:600;color:#5A5A72;display:block;margin-bottom:6px;">Email *</label><input id="uEmail" type="email" required style="width:100%;padding:10px;border:2px solid #E2E2EA;border-radius:8px;outline:none;" /></div>
+          <div><label style="font-size:.8rem;font-weight:600;color:#5A5A72;display:block;margin-bottom:6px;">Rol</label>
+            <select id="uRole" style="width:100%;padding:10px;border:2px solid #E2E2EA;border-radius:8px;outline:none;"><option value="client">Cliente</option><option value="admin">Administrador</option></select>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;"><input id="uStatus" type="checkbox" checked style="width:16px;height:16px;accent-color:#0D6EBE;" /><label for="uStatus" style="font-size:.875rem;cursor:pointer;">Activo</label></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:20px;">
+          <button type="submit" class="btn-admin primary" style="flex:1;">Guardar</button>
+          <button type="button" class="btn-admin outline" onclick="closeUserModal()">Cancelar</button>
+        </div>
+      </form>
+    </div>
+   </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+  <script src="../assets/js/supabase.js"></script>
+  <script src="../assets/js/admin-data.js"></script>
+  <script>
+    let users = [];
+    let editingUserId = null;
+    const avatarColors = ['#0D6EBE', '#22C55E', '#F59E0B', '#EF4444', '#8B5CF6', '#EC4899'];
+
+    /* ---- INIT ---- */
+    document.addEventListener('DOMContentLoaded', () => {
+      refreshUsers();
+      initSidebarToggle();
+      adminLogout();
+
+      // Real-time listeners
+      window.addEventListener('ld_data_changed', (e) => {
+        if (e.detail?.key === DB_KEYS.USERS) refreshUsers();
+      });
+      window.addEventListener('storage', (e) => {
+        if (e.key === DB_KEYS.USERS) refreshUsers();
+      });
+    });
+
+    function refreshUsers() {
+      users = DataManager.get(DB_KEYS.USERS);
+      updateStats();
+      filterUsers();
+    }
+
+    function updateStats() {
+      const total = users.length;
+      const active = users.filter(u => u.status).length;
+      const inactive = users.filter(u => !u.status).length;
+      const admins = users.filter(u => u.role === 'admin').length;
+
+      document.querySelector('.stat-card:nth-child(1) .stat-value').textContent = total;
+      document.querySelector('.stat-card:nth-child(2) .stat-value').textContent = active;
+      document.querySelector('.stat-card:nth-child(3) .stat-value').textContent = inactive;
+      document.querySelector('.stat-card:nth-child(4) .stat-value').textContent = admins;
+    }
+
+    function initials(n) { return n ? n.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2) : '??'; }
+
+    function renderUsers(list) {
+      const body = document.getElementById('usersBody');
+      if (list.length === 0) {
+        body.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:40px;color:#8C8C8C;">No hay usuarios que mostrar</td></tr>`;
+        return;
+      }
+
+      body.innerHTML = list.map((u, i) => `
+        <tr>
+          <td><div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:38px;height:38px;border-radius:50%;background:${avatarColors[i % avatarColors.length]};display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.8rem;">${initials(u.name)}</div>
+            <div><strong>${u.name}</strong><br/><small style="color:#8C8C8C;">${u.email}</small></div>
+          </div></td>
+          <td><span class="badge-status ${u.role === 'admin' ? 'shipped' : 'active'}">${u.role === 'admin' ? 'Admin' : 'Cliente'}</span></td>
+          <td style="text-align:center;">${u.orders || 0}</td>
+          <td style="color:#8C8C8C;">${u.joined || u.createdAt?.slice(0, 10) || '---'}</td>
+          <td><span class="badge-status ${u.status ? 'active' : 'inactive'}">${u.status ? 'Activo' : 'Inactivo'}</span></td>
+          <td><div style="display:flex;gap:6px;">
+            <button class="btn-admin outline sm" onclick="editUser(${u.id})" title="Editar"><i class="fas fa-pen"></i></button>
+            <button class="btn-admin ${u.status ? 'danger' : 'success'} sm" onclick="toggleUser(${u.id})" title="${u.status ? 'Desactivar' : 'Activar'}"><i class="fas fa-${u.status ? 'ban' : 'check'}"></i></button>
+            <button class="btn-admin danger sm" onclick="deleteUser(${u.id})" title="Eliminar"><i class="fas fa-trash"></i></button>
+          </div></td>
+        </tr>`).join('');
+    }
+
+    function filterUsers() {
+      const q = document.getElementById('searchUser').value.toLowerCase();
+      const r = document.getElementById('filterRole').value;
+      renderUsers(users.filter(u => 
+        (u.name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q)) && 
+        (!r || u.role === r)
+      ));
+    }
+
+    function openUserModal(id = null) {
+      editingUserId = id;
+      document.getElementById('userModal').style.display = 'flex';
+      if (id) {
+        const u = users.find(x => x.id === id);
+        document.getElementById('userModalTitle').textContent = 'Editar Usuario';
+        document.getElementById('uName').value = u.name;
+        document.getElementById('uEmail').value = u.email;
+        document.getElementById('uRole').value = u.role;
+        document.getElementById('uStatus').checked = u.status;
+      } else {
+        document.getElementById('userModalTitle').textContent = 'Nuevo Usuario';
+        document.getElementById('userForm').reset();
+        document.getElementById('uStatus').checked = true;
+      }
+    }
+
+    function closeUserModal() { document.getElementById('userModal').style.display = 'none'; }
+    function editUser(id) { openUserModal(id); }
+
+    function toggleUser(id) {
+      const user = users.find(x => x.id === id);
+      if (user) {
+        user.status = !user.status;
+        DataManager.update(DB_KEYS.USERS, user);
+        showToast(`Usuario ${user.status ? 'activado' : 'desactivado'}`);
+      }
+    }
+
+    function deleteUser(id) {
+      if (confirm('¿Estás seguro de eliminar este usuario?')) {
+        const success = DataManager.delete(DB_KEYS.USERS, id);
+        if (success) showToast('Usuario eliminado');
+      }
+    }
+
+    document.getElementById('userForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = {
+        name: document.getElementById('uName').value,
+        email: document.getElementById('uEmail').value,
+        role: document.getElementById('uRole').value,
+        status: document.getElementById('uStatus').checked,
+        updatedAt: new Date().toISOString()
+      };
+
+      if (editingUserId) {
+        data.id = editingUserId;
+        DataManager.update(DB_KEYS.USERS, data);
+        showToast('Usuario actualizado');
+      } else {
+        data.id = Date.now();
+        data.orders = 0;
+        data.createdAt = new Date().toISOString();
+        DataManager.add(DB_KEYS.USERS, data);
+        showToast('Usuario creado');
+      }
+      closeUserModal();
+    });
+
+    // Close modal on backdrop click
+    document.getElementById('userModal').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeUserModal(); });
+
+    function showToast(msg) {
+      const toast = document.createElement('div');
+      toast.style = `position:fixed;bottom:20px;right:20px;background:#22C55E;color:white;padding:12px 24px;border-radius:8px;z-index:1000;box-shadow:0 4px 12px rgba(0,0,0,.15);font-weight:500;animation:slideIn .3s ease forwards;`;
+      toast.innerHTML = `<i class="fas fa-check-circle" style="margin-right:8px;"></i> ${msg}`;
+      document.body.appendChild(toast);
+      setTimeout(() => {
+        toast.style.animation = 'slideOut .3s ease forwards';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+  </script>
+   <style>
+     @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+     @keyframes slideOut { from { transform: translateX(0); opacity: 1; } to { transform: translateX(100%); opacity: 0; } }
+   </style>
+</body>
+</html>

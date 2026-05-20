@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <script src="../assets/js/admin-guard.js"></script>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Configuración — Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/admin.css" />
+  <link rel="icon" href="../assets/img/logo-icon.png" type="image/png" />
+  <style>
+    .settings-grid{display:grid;grid-template-columns:220px 1fr;gap:24px;}
+    .settings-nav{background:#fff;border:1px solid #E2E2EA;border-radius:14px;padding:12px;height:fit-content;position:sticky;top:80px;}
+    .settings-nav a{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:8px;color:#5A5A72;font-size:.875rem;font-weight:500;text-decoration:none;transition:.2s;margin-bottom:2px;}
+    .settings-nav a:hover{background:#F0F2F5;color:#1A1A2E;}
+    .settings-nav a.active{background:rgba(13,110,190,.08);color:#0D6EBE;font-weight:600;}
+    .settings-section{display:none;}.settings-section.active{display:block;}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+    .form-field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;}
+    .form-field label{font-size:.8rem;font-weight:600;color:#5A5A72;}
+    .form-field input,.form-field select,.form-field textarea{padding:10px 14px;border:2px solid #E2E2EA;border-radius:8px;font-size:.875rem;outline:none;transition:.2s;font-family:'Inter',sans-serif;}
+    .form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:#0D6EBE;}
+    .toggle-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #F0F0F5;}
+    .toggle-row:last-child{border-bottom:none;}
+    .toggle-switch{width:44px;height:24px;border-radius:12px;background:#E2E2EA;cursor:pointer;position:relative;transition:.3s;}
+    .toggle-switch.on{background:#0D6EBE;}
+    .toggle-switch::after{content:'';position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.3s;box-shadow:0 1px 4px rgba(0,0,0,.15);}
+    .toggle-switch.on::after{left:23px;}
+    @media(max-width:700px){.settings-grid{grid-template-columns:1fr;}.form-row{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body class="admin-body">
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-logo"><img src="../assets/img/logo-icon.png" alt="Logo" /><span>Admin<br/>Panel</span></div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section">Principal</div>
+      <a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a>
+      <a href="products.html"><i class="fas fa-box-open"></i> Productos</a>
+      <a href="orders.html"><i class="fas fa-receipt"></i> Pedidos</a>
+      <a href="users.html"><i class="fas fa-users"></i> Usuarios</a>
+      <a href="inventory.html"><i class="fas fa-warehouse"></i> Inventario</a>
+      <div class="sidebar-section">Configuración</div>
+      <a href="categories.html"><i class="fas fa-tags"></i> Categorías</a>
+      <a href="reports.html"><i class="fas fa-chart-bar"></i> Reportes</a>
+      <a href="settings.html" class="active"><i class="fas fa-cog"></i> Configuración</a>
+      <a href="../index.html"><i class="fas fa-store"></i> Ver Tienda</a>
+    </nav>
+    <div class="sidebar-footer"><a href="../pages/login.html" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a></div>
+  </aside>
+  <main class="admin-main">
+    <header class="admin-topbar">
+      <div class="topbar-left">
+        <button id="sidebarToggle" style="background:none;border:none;cursor:pointer;font-size:1.1rem;color:#5A5A72;padding:4px;"><i class="fas fa-bars"></i></button>
+        <div><h2>Configuración</h2><div class="breadcrumb-admin">Admin / <span>Configuración</span></div></div>
+      </div>
+      <div class="topbar-right"><div class="admin-avatar">A</div></div>
+    </header>
+    <div class="admin-content">
+      <div class="settings-grid">
+        <!-- Nav lateral -->
+        <div class="settings-nav">
+          <a href="#" class="active" onclick="showSection('general',this)"><i class="fas fa-store"></i> General</a>
+          <a href="#" onclick="showSection('account',this)"><i class="fas fa-user-shield"></i> Mi Cuenta</a>
+          <a href="#" onclick="showSection('shipping',this)"><i class="fas fa-truck"></i> Envíos</a>
+          <a href="#" onclick="showSection('payments',this)"><i class="fas fa-credit-card"></i> Pagos</a>
+          <a href="#" onclick="showSection('notifications',this)"><i class="fas fa-bell"></i> Notificaciones</a>
+          <a href="#" onclick="showSection('supabase',this)"><i class="fas fa-database"></i> Supabase</a>
+        </div>
+
+        <div>
+          <!-- GENERAL -->
+          <div class="settings-section active admin-card" id="sec-general">
+            <div class="admin-card-header"><h3><i class="fas fa-store" style="color:#0D6EBE;margin-right:8px;"></i>Información General de la Tienda</h3></div>
+            <div class="admin-card-body">
+              <div class="form-row">
+                <div class="form-field"><label>Nombre de la Tienda</label><input id="sStoreName" type="text" value="Loja do Desbravador" /></div>
+                <div class="form-field"><label>Email de Contacto</label><input id="sContactEmail" type="email" value="contacto@desbravador.com" /></div>
+              </div>
+              <div class="form-row">
+                <div class="form-field"><label>Teléfono</label><input id="sPhone" type="tel" value="+57 300 000 0000" /></div>
+                <div class="form-field"><label>Moneda</label><select id="sCurrency"><option>COP — Peso Colombiano</option><option>USD — Dólar</option><option>BRL — Real Brasileño</option></select></div>
+              </div>
+              <div class="form-field"><label>Descripción de la Tienda</label><textarea id="sDesc" rows="3">Tu destino para encontrar los mejores productos con la mejor calidad.</textarea></div>
+              <div class="form-field"><label>Dirección</label><input id="sAddress" type="text" value="Bogotá, Colombia" /></div>
+              <button class="btn-admin primary" onclick="saveGeneral()"><i class="fas fa-save"></i> Guardar Cambios</button>
+            </div>
+          </div>
+
+          <!-- CUENTA -->
+          <div class="settings-section admin-card" id="sec-account">
+            <div class="admin-card-header"><h3><i class="fas fa-user-shield" style="color:#0D6EBE;margin-right:8px;"></i>Mi Cuenta de Administrador</h3></div>
+            <div class="admin-card-body">
+              <div class="form-row">
+                <div class="form-field"><label>Nombre</label><input type="text" value="Administrador" /></div>
+                <div class="form-field"><label>Email</label><input type="email" value="admin@desbravador.com" /></div>
+              </div>
+              <hr style="border:none;border-top:1px solid #E2E2EA;margin:20px 0;" />
+              <h4 style="font-size:.9rem;margin-bottom:14px;">Cambiar Contraseña</h4>
+              <div class="form-field"><label>Contraseña Actual</label><input type="password" placeholder="••••••••" /></div>
+              <div class="form-row">
+                <div class="form-field"><label>Nueva Contraseña</label><input type="password" placeholder="••••••••" /></div>
+                <div class="form-field"><label>Confirmar Nueva</label><input type="password" placeholder="••••••••" /></div>
+              </div>
+              <button class="btn-admin primary" onclick="showToast('Contraseña actualizada')"><i class="fas fa-lock"></i> Actualizar</button>
+            </div>
+          </div>
+
+          <!-- ENVÍOS -->
+          <div class="settings-section admin-card" id="sec-shipping">
+            <div class="admin-card-header"><h3><i class="fas fa-truck" style="color:#0D6EBE;margin-right:8px;"></i>Configuración de Envíos</h3></div>
+            <div class="admin-card-body">
+              <div class="form-row">
+                <div class="form-field"><label>Costo de Envío Estándar ($)</label><input id="sShipCost" type="number" value="15000" /></div>
+                <div class="form-field"><label>Mínimo para Envío Gratis ($)</label><input id="sFreeMin" type="number" value="150000" /></div>
+              </div>
+              <div class="toggle-row">
+                <div><strong style="font-size:.875rem;">Envío Gratis activado</strong><p style="font-size:.78rem;color:#8C8C8C;margin-top:2px;">Los pedidos por encima del mínimo obtienen envío gratis</p></div>
+                <div id="sFreeToggle" class="toggle-switch on" onclick="this.classList.toggle('on')"></div>
+              </div>
+              <div class="toggle-row">
+                <div><strong style="font-size:.875rem;">Envío Express</strong><p style="font-size:.78rem;color:#8C8C8C;margin-top:2px;">Ofrecer opción de entrega en 24h</p></div>
+                <div id="sExpressToggle" class="toggle-switch" onclick="this.classList.toggle('on')"></div>
+              </div>
+              <div class="form-field" style="margin-top:16px;"><label>Zonas de Envío</label><textarea id="sZones" rows="3" placeholder="Colombia, Brasil, México...">Colombia</textarea></div>
+              <button class="btn-admin primary" onclick="saveShipping()"><i class="fas fa-save"></i> Guardar</button>
+            </div>
+          </div>
+
+          <!-- PAGOS -->
+          <div class="settings-section admin-card" id="sec-payments">
+            <div class="admin-card-header"><h3><i class="fas fa-credit-card" style="color:#0D6EBE;margin-right:8px;"></i>Métodos de Pago</h3></div>
+            <div class="admin-card-body">
+              <div class="toggle-row"><div><strong style="font-size:.875rem;">Tarjeta de Crédito / Débito</strong><p style="font-size:.78rem;color:#8C8C8C;margin-top:2px;">Visa, Mastercard, Amex</p></div><div id="sPayCard" class="toggle-switch on" onclick="this.classList.toggle('on')"></div></div>
+              <div class="toggle-row"><div><strong style="font-size:.875rem;">PSE (Colombia)</strong><p style="font-size:.78rem;color:#8C8C8C;margin-top:2px;">Pago a través del sistema PSE</p></div><div id="sPayPSE" class="toggle-switch on" onclick="this.classList.toggle('on')"></div></div>
+              <div class="toggle-row"><div><strong style="font-size:.875rem;">Nequi / Daviplata</strong><p style="font-size:.78rem;color:#8C8C8C;margin-top:2px;">Billeteras digitales</p></div><div id="sPayNequi" class="toggle-switch" onclick="this.classList.toggle('on')"></div></div>
+              <div class="toggle-row"><div><strong style="font-size:.875rem;">Contraentrega</strong><p style="font-size:.78rem;color:#8C8C8C;margin-top:2px;">Pago al recibir el pedido</p></div><div id="sPayCash" class="toggle-switch" onclick="this.classList.toggle('on')"></div></div>
+              <button class="btn-admin primary" style="margin-top:16px;" onclick="savePayments()"><i class="fas fa-save"></i> Guardar</button>
+            </div>
+          </div>
+
+          <!-- NOTIFICACIONES -->
+          <div class="settings-section admin-card" id="sec-notifications">
+            <div class="admin-card-header"><h3><i class="fas fa-bell" style="color:#0D6EBE;margin-right:8px;"></i>Notificaciones</h3></div>
+            <div class="admin-card-body">
+              <div class="toggle-row"><div><strong style="font-size:.875rem;">Email: Nuevo pedido</strong><p style="font-size:.78rem;color:#8C8C8C;margin-top:2px;">Recibe un email al llegar un pedido</p></div><div id="sNotifOrder" class="toggle-switch on" onclick="this.classList.toggle('on')"></div></div>
+              <div class="toggle-row"><div><strong style="font-size:.875rem;">Email: Stock bajo</strong><p style="font-size:.78rem;color:#8C8C8C;margin-top:2px;">Alerta cuando un producto baje de 5 uds</p></div><div id="sNotifStock" class="toggle-switch on" onclick="this.classList.toggle('on')"></div></div>
+              <div class="toggle-row"><div><strong style="font-size:.875rem;">Email: Nuevo usuario</strong><p style="font-size:.78rem;color:#8C8C8C;margin-top:2px;">Notificación al registrarse un usuario</p></div><div id="sNotifUser" class="toggle-switch" onclick="this.classList.toggle('on')"></div></div>
+              <div class="toggle-row"><div><strong style="font-size:.875rem;">Push Notifications</strong><p style="font-size:.78rem;color:#8C8C8C;margin-top:2px;">Notificaciones del navegador</p></div><div id="sNotifPush" class="toggle-switch" onclick="this.classList.toggle('on')"></div></div>
+              <button class="btn-admin primary" style="margin-top:16px;" onclick="saveNotifications()"><i class="fas fa-save"></i> Guardar</button>
+            </div>
+          </div>
+
+          <!-- SUPABASE -->
+          <div class="settings-section admin-card" id="sec-supabase">
+            <div class="admin-card-header"><h3><i class="fas fa-database" style="color:#0D6EBE;margin-right:8px;"></i>Conexión Supabase</h3></div>
+            <div class="admin-card-body">
+              <div style="background:#FFF8E7;border:1px solid #FCD34D;border-radius:8px;padding:14px;margin-bottom:20px;font-size:.85rem;color:#92400E;">
+                <i class="fas fa-exclamation-triangle" style="margin-right:6px;"></i>
+                Estas credenciales permiten conectar la tienda a tu base de datos real. Mantenlas seguras.
+              </div>
+              <div class="form-field"><label>Supabase Project URL</label><input type="url" id="sbUrl" placeholder="https://xxxx.supabase.co" /></div>
+              <div class="form-field"><label>Anon Key (pública)</label><input type="text" id="sbKey" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." /></div>
+              <button class="btn-admin primary" onclick="saveSupabase()"><i class="fas fa-plug"></i> Conectar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" style="position:fixed;bottom:28px;right:28px;background:#1A1A2E;color:#fff;padding:12px 20px;border-radius:10px;font-size:.875rem;font-weight:600;display:none;align-items:center;gap:10px;z-index:999;box-shadow:0 8px 24px rgba(0,0,0,.2);">
+    <i class="fas fa-check-circle" style="color:#22C55E;"></i>
+    <span id="toastMsg"></span>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+  <script src="../assets/js/supabase.js"></script>
+  <script src="../assets/js/admin-data.js"></script>
+  <script>
+    /* ---- Settings helpers ---- */
+    function toggleOn(id) {
+      const el = document.getElementById(id);
+      return el && el.classList.contains('on');
+    }
+    function setToggle(id, on) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('on', on);
+    }
+    function loadSettings() {
+      const s = getSettings();
+      if (document.getElementById('sStoreName')) {
+        document.getElementById('sStoreName').value = s.storeName;
+        document.getElementById('sContactEmail').value = s.contactEmail;
+        document.getElementById('sPhone').value = s.phone;
+        document.getElementById('sCurrency').value = s.currency;
+        document.getElementById('sDesc').value = s.storeDesc;
+        document.getElementById('sAddress').value = s.address;
+        document.getElementById('sShipCost').value = s.shippingCost;
+        document.getElementById('sFreeMin').value = s.freeShippingMin;
+        document.getElementById('sZones').value = s.shippingZones;
+        setToggle('sFreeToggle', s.freeShippingEnabled);
+        setToggle('sExpressToggle', s.expressShipping);
+        setToggle('sPayCard', s.payCard);
+        setToggle('sPayPSE', s.payPSE);
+        setToggle('sPayNequi', s.payNequi);
+        setToggle('sPayCash', s.payCash);
+        setToggle('sNotifOrder', s.notifNewOrder);
+        setToggle('sNotifStock', s.notifLowStock);
+        setToggle('sNotifUser', s.notifNewUser);
+        setToggle('sNotifPush', s.notifPush);
+
+        const curSel = document.getElementById('sCurrency');
+        for (let opt of curSel.options) {
+          if (opt.text.startsWith(s.currency)) { opt.selected = true; break; }
+        }
+      }
+    }
+
+    function showSection(id, el){
+      document.querySelectorAll('.settings-section').forEach(s=>s.classList.remove('active'));
+      document.querySelectorAll('.settings-nav a').forEach(a=>a.classList.remove('active'));
+      document.getElementById('sec-'+id).classList.add('active');
+      el.classList.add('active');
+      return false;
+    }
+    function showToast(msg){
+      const t=document.getElementById('toast');
+      document.getElementById('toastMsg').textContent=msg;
+      t.style.display='flex';
+      setTimeout(()=>t.style.display='none',3000);
+    }
+
+    function saveGeneral() {
+      saveSettings({
+        storeName: document.getElementById('sStoreName').value,
+        contactEmail: document.getElementById('sContactEmail').value,
+        phone: document.getElementById('sPhone').value,
+        currency: document.getElementById('sCurrency').value.split(' — ')[0],
+        storeDesc: document.getElementById('sDesc').value,
+        address: document.getElementById('sAddress').value
+      });
+      showToast('Información guardada');
+    }
+    function saveShipping() {
+      saveSettings({
+        shippingCost: parseInt(document.getElementById('sShipCost').value) || 15000,
+        freeShippingMin: parseInt(document.getElementById('sFreeMin').value) || 150000,
+        freeShippingEnabled: toggleOn('sFreeToggle'),
+        expressShipping: toggleOn('sExpressToggle'),
+        shippingZones: document.getElementById('sZones').value
+      });
+      showToast('Envíos guardados');
+    }
+    function savePayments() {
+      saveSettings({
+        payCard: toggleOn('sPayCard'),
+        payPSE: toggleOn('sPayPSE'),
+        payNequi: toggleOn('sPayNequi'),
+        payCash: toggleOn('sPayCash')
+      });
+      showToast('Métodos de pago guardados');
+    }
+    function saveNotifications() {
+      saveSettings({
+        notifNewOrder: toggleOn('sNotifOrder'),
+        notifLowStock: toggleOn('sNotifStock'),
+        notifNewUser: toggleOn('sNotifUser'),
+        notifPush: toggleOn('sNotifPush')
+      });
+      showToast('Preferencias guardadas');
+    }
+    function saveSupabase(){
+      const url=document.getElementById('sbUrl').value;
+      const key=document.getElementById('sbKey').value;
+      if(!url||!key){alert('Completa los dos campos');return;}
+      saveSettings({ supabaseUrl: url, supabaseKey: key });
+      showToast('Credenciales guardadas');
+    }
+
+    initSidebarToggle(); adminLogout(); loadSettings();
+  </script>
+</body>
+</html>

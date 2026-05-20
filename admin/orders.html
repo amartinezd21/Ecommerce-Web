@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <script src="../assets/js/admin-guard.js"></script>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pedidos — Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/admin.css" />
+  <link rel="icon" href="../assets/img/logo-icon.png" type="image/png" />
+</head>
+<body class="admin-body">
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-logo"><img src="../assets/img/logo-icon.png" alt="Logo" /><span>Admin<br/>Panel</span></div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section">Principal</div>
+      <a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a>
+      <a href="products.html"><i class="fas fa-box-open"></i> Productos</a>
+      <a href="orders.html" class="active"><i class="fas fa-receipt"></i> Pedidos</a>
+      <a href="users.html"><i class="fas fa-users"></i> Usuarios</a>
+      <a href="inventory.html"><i class="fas fa-warehouse"></i> Inventario</a>
+      <div class="sidebar-section">Configuración</div>
+      <a href="categories.html"><i class="fas fa-tags"></i> Categorías</a>
+      <a href="reports.html"><i class="fas fa-chart-bar"></i> Reportes</a>
+      <a href="settings.html"><i class="fas fa-cog"></i> Configuración</a>
+      <a href="../index.html"><i class="fas fa-store"></i> Ver Tienda</a>
+    </nav>
+    <div class="sidebar-footer"><a href="../pages/login.html" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a></div>
+  </aside>
+  <main class="admin-main">
+    <header class="admin-topbar">
+      <div class="topbar-left">
+        <button id="sidebarToggle" style="background:none;border:none;cursor:pointer;font-size:1.1rem;color:#5A5A72;padding:4px;"><i class="fas fa-bars"></i></button>
+        <div><h2>Pedidos</h2><div class="breadcrumb-admin">Admin / <span>Pedidos</span></div></div>
+      </div>
+      <div class="topbar-right"><div class="admin-avatar">A</div></div>
+    </header>
+    <div class="admin-content">
+      <div class="stats-grid" style="margin-bottom:20px;">
+        <div class="stat-card"><div class="stat-card-header"><label>Total</label><div class="stat-icon"><i class="fas fa-receipt"></i></div></div><div class="stat-value" id="ordStatTotal">0</div></div>
+        <div class="stat-card success"><div class="stat-card-header"><label>Pagados</label><div class="stat-icon success"><i class="fas fa-check-circle"></i></div></div><div class="stat-value" id="ordStatPaid">0</div></div>
+        <div class="stat-card warning"><div class="stat-card-header"><label>Pendientes</label><div class="stat-icon warning"><i class="fas fa-clock"></i></div></div><div class="stat-value" id="ordStatPending">0</div></div>
+        <div class="stat-card danger"><div class="stat-card-header"><label>Cancelados</label><div class="stat-icon danger"><i class="fas fa-times-circle"></i></div></div><div class="stat-value" id="ordStatCancelled">0</div></div>
+      </div>
+      <div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;">
+        <div style="position:relative;"><i class="fas fa-search" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#8C8C8C;font-size:.8rem;"></i><input id="searchOrder" type="text" placeholder="Buscar pedido o cliente..." style="padding:8px 12px 8px 34px;border:2px solid #E2E2EA;border-radius:8px;font-size:.85rem;outline:none;width:240px;" oninput="filterOrders()" /></div>
+        <select id="filterStatus" style="padding:8px 14px;border:2px solid #E2E2EA;border-radius:8px;font-size:.85rem;outline:none;" onchange="filterOrders()"><option value="">Todos los estados</option><option value="paid">Pagado</option><option value="pending">Pendiente</option><option value="shipped">Enviado</option><option value="cancelled">Cancelado</option></select>
+      </div>
+      <div class="admin-card">
+        <div class="admin-card-header"><h3><i class="fas fa-receipt" style="color:#0D6EBE;margin-right:8px;"></i>Listado de Pedidos</h3></div>
+        <div style="overflow-x:auto;">
+          <table class="admin-table">
+            <thead><tr><th>ID</th><th>Cliente</th><th>Fecha</th><th>Total</th><th>Estado</th><th>Acciones</th></tr></thead>
+            <tbody id="ordersBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div id="orderModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;align-items:center;justify-content:center;">
+    <div style="background:#fff;border-radius:16px;padding:28px;width:100%;max-width:460px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+        <h3 style="font-family:'Azonix',sans-serif;font-size:.95rem;" id="orderModalTitle">Pedido</h3>
+        <button onclick="document.getElementById('orderModal').style.display='none'" style="background:none;border:none;cursor:pointer;font-size:1.2rem;color:#8C8C8C;"><i class="fas fa-times"></i></button>
+      </div>
+      <div id="orderModalBody"></div>
+      <div style="margin-top:16px;display:flex;gap:8px;">
+        <select id="newStatus" style="flex:1;padding:10px;border:2px solid #E2E2EA;border-radius:8px;outline:none;font-size:.875rem;"><option value="paid">Pagado</option><option value="pending">Pendiente</option><option value="shipped">Enviado</option><option value="cancelled">Cancelado</option></select>
+        <button class="btn-admin primary" onclick="updateOrderStatus()"><i class="fas fa-save"></i> Guardar</button>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+  <script src="../assets/js/supabase.js"></script>
+  <script src="../assets/js/admin-data.js"></script>
+  <script>
+    let orders = [];
+    let currentOrderId = null;
+
+    /* ---- INIT ---- */
+    document.addEventListener('DOMContentLoaded', () => {
+      refreshOrders();
+      initSidebarToggle();
+      adminLogout();
+
+      // Real-time listeners
+      window.addEventListener('ld_data_changed', (e) => {
+        if (e.detail?.key === DB_KEYS.ORDERS) refreshOrders();
+      });
+      window.addEventListener('storage', (e) => {
+        if (e.key === DB_KEYS.ORDERS) refreshOrders();
+      });
+    });
+
+    function refreshOrders() {
+      orders = DataManager.get(DB_KEYS.ORDERS);
+      updateStats();
+      filterOrders();
+      markOrdersSeen();
+    }
+
+    function updateStats() {
+      const total = orders.length;
+      const paid = orders.filter(o => o.status === 'paid' || o.status === 'shipped').length;
+      const pending = orders.filter(o => o.status === 'pending').length;
+      const cancelled = orders.filter(o => o.status === 'cancelled').length;
+
+      document.getElementById('ordStatTotal').textContent = total;
+      document.getElementById('ordStatPaid').textContent = paid;
+      document.getElementById('ordStatPending').textContent = pending;
+      document.getElementById('ordStatCancelled').textContent = cancelled;
+    }
+
+    function renderOrders(list) {
+      const body = document.getElementById('ordersBody');
+      if (list.length === 0) {
+        body.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:40px;color:#8C8C8C;">No hay pedidos que mostrar</td></tr>`;
+        return;
+      }
+
+      body.innerHTML = list.map(o => `
+        <tr>
+          <td style="font-weight:700;color:#0D6EBE;">${o.id}</td>
+          <td><strong>${o.user || o.shipping?.name || '---'}</strong><br/><small style="color:#8C8C8C;">${o.email || o.shipping?.email || ''}</small></td>
+          <td style="color:#8C8C8C;">${o.date ? o.date.slice(0, 10) : '---'}</td>
+          <td style="font-weight:700;">$${(o.total || 0).toLocaleString('es-CO')}</td>
+          <td><span class="badge-status ${o.status}">${STATUS_LABELS[o.status] || o.status}</span></td>
+          <td><button class="btn-admin outline sm" onclick="viewOrder('${o.id}')"><i class="fas fa-eye"></i></button></td>
+        </tr>`).join('');
+    }
+
+    function filterOrders() {
+      const q = document.getElementById('searchOrder').value.toLowerCase();
+      const s = document.getElementById('filterStatus').value;
+      renderOrders(orders.filter(o => 
+        (o.id.toLowerCase().includes(q) || o.user.toLowerCase().includes(q) || o.email.toLowerCase().includes(q)) && 
+        (!s || o.status === s)
+      ));
+    }
+
+    function viewOrder(id) {
+      currentOrderId = id;
+      const o = orders.find(x => x.id === id);
+      if (!o) return;
+
+      document.getElementById('orderModalTitle').textContent = 'Pedido ' + o.id;
+      document.getElementById('orderModalBody').innerHTML = `
+        <div style="background:#F8F8FB;border-radius:10px;padding:14px;margin-bottom:12px;">
+          <p style="margin-bottom:6px;"><span style="color:#8C8C8C;">Cliente:</span> <strong>${o.user || o.shipping?.name || '---'}</strong></p>
+          <p style="margin-bottom:6px;"><span style="color:#8C8C8C;">Email:</span> ${o.email || o.shipping?.email || '---'}</p>
+          <p style="margin-bottom:6px;"><span style="color:#8C8C8C;">Teléfono:</span> ${o.shipping?.phone || '---'}</p>
+          <p style="margin-bottom:6px;"><span style="color:#8C8C8C;">Dirección:</span> ${o.shipping?.address || '---'}</p>
+          <p style="margin-bottom:6px;"><span style="color:#8C8C8C;">Ciudad:</span> ${o.shipping?.city || '---'}</p>
+          <p style="margin-bottom:6px;"><span style="color:#8C8C8C;">Fecha:</span> ${o.date ? o.date.slice(0, 10) : '---'}</p>
+          <p style="margin-bottom:0;"><span style="color:#8C8C8C;">Total:</span> <strong style="color:#0D6EBE;">$${(o.total || 0).toLocaleString('es-CO')}</strong></p>
+        </div>
+        <div style="border-top:1px solid #E2E2EA;padding-top:12px;">
+          <label style="font-size:.8rem;font-weight:600;color:#5A5A72;display:block;margin-bottom:8px;">Cambiar Estado:</label>
+        </div>
+      `;
+      document.getElementById('newStatus').value = o.status;
+      document.getElementById('orderModal').style.display = 'flex';
+    }
+
+    function updateOrderStatus() {
+      const status = document.getElementById('newStatus').value;
+      const order = orders.find(x => x.id === currentOrderId);
+      if (order) {
+        order.status = status;
+        DataManager.update(DB_KEYS.ORDERS, order);
+        showToast('Estado del pedido actualizado');
+        document.getElementById('orderModal').style.display = 'none';
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.createElement('div');
+      toast.style = `position:fixed;bottom:20px;right:20px;background:#22C55E;color:white;padding:12px 24px;border-radius:8px;z-index:1000;box-shadow:0 4px 12px rgba(0,0,0,.15);font-weight:500;animation:slideIn .3s ease forwards;`;
+      toast.innerHTML = `<i class="fas fa-check-circle" style="margin-right:8px;"></i> ${msg}`;
+      document.body.appendChild(toast);
+      setTimeout(() => {
+        toast.style.animation = 'slideOut .3s ease forwards';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+  </script>
+  <style>
+    @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    @keyframes slideOut { from { transform: translateX(0); opacity: 1; } to { transform: translateX(100%); opacity: 0; } }
+  </style>
+</body>
+</html>

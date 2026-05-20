@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mis Pedidos — Loja do Desbravador</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="icon" href="../assets/img/logo-icon.png" type="image/png" />
+  <style>
+    body, html { margin: 0; padding: 0; font-family: 'Inter', sans-serif; background-color: #F4F6FA; color: #1A1A2E; }
+    
+    .dashboard-header { background: #fff; padding: 16px 40px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+    .dashboard-header a.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 800; font-size: 1.2rem; color: #1A1A2E; letter-spacing: 1px; }
+    .dashboard-header a.logo img { height: 36px; }
+    .dashboard-header a.back { color: #0D6EBE; text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 8px; transition: 0.2s; }
+    .dashboard-header a.back:hover { color: #0956A0; transform: translateX(-4px); }
+
+    .user-dashboard { padding: 40px 20px; min-height: calc(100vh - 70px); }
+    .dashboard-container { display: flex; gap: 30px; max-width: 1100px; margin: 0 auto; }
+    
+    .dashboard-sidebar { width: 280px; background: #fff; border-radius: 20px; padding: 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.03); align-self: flex-start; }
+    .sidebar-user { text-align: center; border-bottom: 1px solid #F4F6FA; padding-bottom: 24px; margin-bottom: 20px; }
+    .sidebar-user .avatar { width: 80px; height: 80px; background: linear-gradient(135deg, #0D6EBE, #4CC4FF); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; font-weight: 700; margin: 0 auto 16px; box-shadow: 0 8px 16px rgba(13,110,190,0.2); }
+    .sidebar-user h3 { margin: 0 0 4px; color: #1A1A2E; font-size: 1.2rem; font-weight: 700; }
+    .sidebar-user p { margin: 0; color: #8C8C8C; font-size: 0.9rem; }
+    
+    .sidebar-nav { display: flex; flex-direction: column; gap: 6px; }
+    .sidebar-nav a { display: flex; align-items: center; gap: 14px; padding: 14px 18px; color: #5A5A72; text-decoration: none; border-radius: 14px; font-weight: 600; font-size: 0.95rem; transition: 0.3s; }
+    .sidebar-nav a:hover { background: #F4F6FA; color: #0D6EBE; }
+    .sidebar-nav a.active { background: #0D6EBE; color: white; box-shadow: 0 4px 12px rgba(13,110,190,0.2); }
+    .sidebar-nav a i { font-size: 1.2rem; width: 24px; text-align: center; }
+    .sidebar-nav a.text-danger { color: #EF4444; margin-top: 16px; border-top: 1px solid #F4F6FA; padding-top: 20px; border-radius: 0; }
+    
+    .dashboard-content { flex: 1; background: #fff; border-radius: 20px; padding: 40px; box-shadow: 0 4px 20px rgba(0,0,0,0.03); }
+    .dashboard-content h2 { margin: 0 0 30px; color: #1A1A2E; font-size: 1.8rem; font-weight: 800; }
+    
+    /* Orders Cards */
+    .order-card { border: 2px solid #F4F6FA; border-radius: 16px; padding: 24px; margin-bottom: 20px; transition: 0.3s; }
+    .order-card:hover { border-color: rgba(13,110,190,0.2); box-shadow: 0 4px 16px rgba(0,0,0,0.04); }
+    .order-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #F4F6FA; padding-bottom: 16px; margin-bottom: 16px; }
+    .order-id { font-weight: 800; color: #1A1A2E; font-size: 1.1rem; }
+    .order-date { color: #8C8C8C; font-size: 0.9rem; font-weight: 500; }
+    .order-status { padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .status-pending { background: #FFF3CD; color: #856404; }
+    .status-paid { background: #D4EDDA; color: #155724; }
+    .status-shipped { background: #CCE5FF; color: #004085; }
+    .status-cancelled { background: #FEE2E2; color: #DC2626; }
+    
+    .order-body { display: flex; justify-content: space-between; align-items: center; }
+    .order-items { color: #5A5A72; font-size: 1rem; font-weight: 500; }
+    .order-total { font-size: 1.4rem; font-weight: 800; color: #0D6EBE; }
+    
+    .empty-state { text-align: center; padding: 60px 20px; color: #8C8C8C; }
+    .empty-state i { font-size: 4rem; margin-bottom: 20px; color: #E2E2EA; }
+    .empty-state p { font-size: 1.1rem; }
+    .btn-shop { display: inline-block; margin-top: 16px; background: #0D6EBE; color: white; text-decoration: none; padding: 12px 24px; border-radius: 12px; font-weight: 600; transition: 0.2s; }
+    .btn-shop:hover { background: #0956A0; }
+
+    @media(max-width: 900px) {
+      .dashboard-container { flex-direction: column; }
+      .dashboard-sidebar { width: 100%; box-sizing: border-box; }
+      .dashboard-content { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  
+  <header class="dashboard-header">
+    <a href="../index.html" class="logo">
+      <img src="../assets/img/logo-icon.png" alt="Logo" />
+      LOJA DO DESBRAVADOR
+    </a>
+    <a href="../index.html" class="back"><i class="fas fa-arrow-left"></i> Volver a la Tienda</a>
+  </header>
+
+  <main class="user-dashboard">
+    <div class="dashboard-container">
+      
+      <!-- SIDEBAR -->
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-user">
+          <div class="avatar" id="userAvatar">U</div>
+          <h3 id="userName">Usuario</h3>
+          <p id="userEmail">correo@ejemplo.com</p>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="profile.html"><i class="fas fa-user"></i> Mi Perfil</a>
+          <a href="orders.html" class="active"><i class="fas fa-box"></i> Mis Pedidos</a>
+          <a href="wishlist.html"><i class="fas fa-heart"></i> Lista de Favoritos</a>
+          <a href="#" id="btnLogout" class="text-danger"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a>
+        </nav>
+      </aside>
+
+      <!-- CONTENT -->
+      <section class="dashboard-content">
+        <h2>Historial de Pedidos</h2>
+        <div id="ordersList">
+          <!-- Renderizado con JS -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+  
+  <script>
+    const user = JSON.parse(localStorage.getItem('ld_user'));
+    if(!user) window.location.href = 'login.html';
+    
+    document.getElementById('userName').textContent = user.name || 'Cliente Premium';
+    document.getElementById('userEmail').textContent = user.email;
+    document.getElementById('userAvatar').textContent = (user.name || user.email).charAt(0).toUpperCase();
+    
+    document.getElementById('btnLogout').addEventListener('click', (e) => {
+      e.preventDefault();
+      localStorage.removeItem('ld_user');
+      window.location.href = 'login.html';
+    });
+
+    // Cargar Pedidos de localStorage
+    const allOrders = JSON.parse(localStorage.getItem('ld_orders') || '[]');
+    // Filtrar los pedidos que pertenecen al email del usuario activo
+    const myOrders = allOrders.filter(o => o.customer_email === user.email || o.email === user.email);
+    const list = document.getElementById('ordersList');
+    
+    if(myOrders.length === 0) {
+      list.innerHTML = `
+        <div class="empty-state">
+          <i class="fas fa-box-open"></i>
+          <p>Aún no has realizado ninguna compra con nosotros.</p>
+          <a href="../index.html" class="btn-shop">Ir a la tienda</a>
+        </div>`;
+    } else {
+      list.innerHTML = myOrders.reverse().map(o => {
+        const dateStr = o.date ? new Date(o.date).toLocaleDateString('es-ES', { day:'numeric', month:'short', year:'numeric'}) : 'Fecha reciente';
+        const statusMap = { 'pending': 'Pendiente', 'paid': 'Pagado', 'shipped': 'Enviado', 'cancelled': 'Cancelado' };
+        const statusClass = `status-${o.status || 'pending'}`;
+        const statusLabel = statusMap[o.status || 'pending'] || 'Pendiente';
+        
+        return `
+        <div class="order-card">
+          <div class="order-header">
+            <div>
+              <span class="order-id">#${o.id || Math.floor(Math.random()*10000)}</span>
+              <span class="order-date" style="margin-left:12px;"><i class="far fa-calendar-alt"></i> ${dateStr}</span>
+            </div>
+            <span class="order-status ${statusClass}">${statusLabel}</span>
+          </div>
+          <div class="order-body">
+            <div class="order-items">
+              <i class="fas fa-shopping-bag"></i> ${o.items ? o.items.length : 1} artículos comprados
+            </div>
+            <div class="order-total">$${(o.total || o.subtotal || 0).toLocaleString('es-CO')}</div>
+          </div>
+        </div>
+      `}).join('');
+    }
+  </script>
+</body>
+</html>

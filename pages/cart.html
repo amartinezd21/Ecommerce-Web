@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carrito — Loja do Desbravador</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/products.css" />
+  <link rel="stylesheet" href="../assets/css/responsive.css" />
+  <link rel="icon" href="../assets/img/logo-icon.png" type="image/png" />
+  <style>
+    .cart-layout { display:grid; grid-template-columns:1fr 360px; gap:var(--sp-8); padding:var(--sp-10) 0 var(--sp-16); }
+    .cart-items { display:flex; flex-direction:column; gap:var(--sp-4); }
+    .cart-item { display:flex; gap:var(--sp-5); background:var(--white); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:var(--sp-5); align-items:center; transition:all var(--duration) var(--ease); }
+    .cart-item:hover { border-color:var(--blue-primary); box-shadow:var(--shadow-sm); }
+    .cart-item img { width:100px; height:100px; object-fit:cover; border-radius:var(--radius-sm); background:var(--gray-100); }
+    .cart-item-info { flex:1; }
+    .cart-item-info h3 { font-family:'Inter',sans-serif; font-size:.95rem; font-weight:600; margin-bottom:var(--sp-1); }
+    .cart-item-info .cat { font-size:.78rem; color:var(--text-muted); margin-bottom:var(--sp-2); }
+    .cart-item-info .price { font-family:'Azonix',sans-serif; color:var(--blue-primary); font-size:1rem; }
+    .cart-item-qty { display:flex; align-items:center; gap:var(--sp-2); }
+    .cart-item-qty button { width:32px; height:32px; border:2px solid var(--border-color); border-radius:var(--radius-sm); display:flex; align-items:center; justify-content:center; font-size:.8rem; transition:all var(--duration) var(--ease); }
+    .cart-item-qty button:hover { border-color:var(--blue-primary); color:var(--blue-primary); }
+    .cart-item-qty span { font-weight:700; min-width:24px; text-align:center; }
+    .cart-item-remove { color:var(--text-muted); font-size:1.1rem; padding:var(--sp-2); transition:color var(--duration) var(--ease); }
+    .cart-item-remove:hover { color:var(--danger); }
+
+    .cart-summary { background:var(--white); border:1px solid var(--border-color); border-radius:var(--radius-md); padding:var(--sp-8); position:sticky; top:calc(var(--header-h) + var(--sp-6)); align-self:start; }
+    .cart-summary h3 { font-size:1.1rem; margin-bottom:var(--sp-6); }
+    .summary-row { display:flex; justify-content:space-between; margin-bottom:var(--sp-3); font-size:.9rem; color:var(--text-secondary); }
+    .summary-row.total { font-size:1.1rem; font-weight:700; color:var(--text-primary); border-top:2px solid var(--border-color); padding-top:var(--sp-4); margin-top:var(--sp-4); }
+    .summary-row.total .price { font-family:'Azonix',sans-serif; color:var(--blue-primary); font-size:1.2rem; }
+    .cart-summary .btn-primary { width:100%; margin-top:var(--sp-6); padding:var(--sp-4); }
+    .cart-summary .continue { display:block; text-align:center; margin-top:var(--sp-4); color:var(--blue-primary); font-size:.85rem; font-weight:600; }
+
+    .cart-empty { text-align:center; padding:var(--sp-20) 0; }
+    .cart-empty i { font-size:4rem; color:var(--gray-300); margin-bottom:var(--sp-6); }
+    .cart-empty h2 { color:var(--text-secondary); margin-bottom:var(--sp-4); }
+    .cart-empty p { color:var(--text-muted); margin-bottom:var(--sp-8); }
+
+    @media(max-width:768px) { .cart-layout { grid-template-columns:1fr; } .cart-item { flex-wrap:wrap; } }
+  </style>
+</head>
+<body>
+
+  <header class="header" id="mainHeader">
+    <div class="container">
+      <a href="../index.html" class="header-logo"><img src="../assets/img/logo-icon.png" alt="Logo" style="height:44px;" /></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="../index.html">Inicio</a>
+        <a href="products.html">Productos</a>
+        <a href="../index.html#categorias">Categorías</a>
+      </nav>
+      <div class="header-actions">
+        <a href="cart.html" class="btn-icon cart-badge" id="cartBtn"><i class="fas fa-shopping-bag"></i><span class="count" id="cartCount">0</span></a>
+        <a href="login.html" class="btn btn-primary btn-login" id="loginBtn"><i class="fas fa-sign-in-alt"></i> Ingresar</a>
+        <button class="menu-toggle" id="menuToggle"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <section class="page-hero">
+      <div class="container">
+        <h1>Tu Carrito</h1>
+        <div class="breadcrumb">
+          <a href="../index.html">Inicio</a><i class="fas fa-chevron-right" style="font-size:.6rem;"></i><span>Carrito</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:var(--sp-4);">
+      <div class="container">
+        <div id="cartContent"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>&copy; 2026 Loja do Desbravador. Todos los derechos reservados.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Floating Button -->
+  <a href="https://wa.me/573128776492" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+    <span class="tooltip">¿Necesitas ayuda?</span>
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+  <script src="../assets/js/supabase.js"></script>
+  <script src="../assets/js/admin-data.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCart();
+    });
+
+    function renderCart() {
+      const container = document.getElementById('cartContent');
+      const cartData = JSON.parse(localStorage.getItem('ld_cart') || '[]');
+
+      if (!cartData.length) {
+        container.innerHTML = `
+          <div class="cart-empty">
+            <i class="fas fa-shopping-bag"></i>
+            <h2>Tu carrito está vacío</h2>
+            <p>Agrega productos para empezar a comprar</p>
+            <a href="products.html" class="btn btn-primary btn-lg"><i class="fas fa-store"></i> Explorar Tienda</a>
+          </div>`;
+        return;
+      }
+
+      const products = getProducts();
+
+      let items = cartData.map(ci => {
+        const p = products.find(x => x.id === ci.id);
+        if (!p) return '';
+        return `
+          <div class="cart-item" data-id="${p.id}">
+            <img src="${p.image}" alt="${p.name}" onerror="this.src='https://images.unsplash.com/photo-1560393464-5c69a73c5770?w=400&h=400&fit=crop';this.onerror=null;" />
+            <div class="cart-item-info">
+              <h3>${p.name}</h3>
+              <div class="cat">${p.category}</div>
+              <div class="price">$${p.price.toLocaleString('es-CO')}</div>
+            </div>
+            <div class="cart-item-qty">
+              <button onclick="changeCartQty(${p.id},-1)"><i class="fas fa-minus"></i></button>
+              <span>${ci.qty}</span>
+              <button onclick="changeCartQty(${p.id},1)"><i class="fas fa-plus"></i></button>
+            </div>
+            <button class="cart-item-remove" onclick="removeCartItem(${p.id})"><i class="fas fa-trash-alt"></i></button>
+          </div>`;
+      }).join('');
+
+      const subtotal = cartData.reduce((s, ci) => {
+        const p = products.find(x => x.id === ci.id);
+        return p ? s + p.price * ci.qty : s;
+      }, 0);
+      const settings_s = getSettings(); const shipping = settings_s.freeShippingEnabled && subtotal >= settings_s.freeShippingMin ? 0 : settings_s.shippingCost;
+
+      container.innerHTML = `
+        <div class="cart-layout">
+          <div class="cart-items">${items}</div>
+          <div class="cart-summary">
+            <h3>Resumen del pedido</h3>
+            <div class="summary-row"><span>Subtotal</span><span>$${subtotal.toLocaleString('es-CO')}</span></div>
+            <div class="summary-row"><span>Envío</span><span>${shipping === 0 ? 'Gratis' : '$' + shipping.toLocaleString('es-CO')}</span></div>
+            <div class="summary-row total"><span>Total</span><span class="price">$${(subtotal + shipping).toLocaleString('es-CO')}</span></div>
+            <button class="btn btn-primary btn-lg" onclick="goToCheckout()"><i class="fas fa-lock"></i> Pagar Ahora</button>
+            <a href="products.html" class="continue"><i class="fas fa-arrow-left"></i> Seguir comprando</a>
+          </div>
+        </div>`;
+    }
+
+    function changeCartQty(id, delta) {
+      let c = JSON.parse(localStorage.getItem('ld_cart') || '[]');
+      const item = c.find(i => i.id === id);
+      if (item) {
+        item.qty = Math.max(1, item.qty + delta);
+        localStorage.setItem('ld_cart', JSON.stringify(c));
+        cart = c;
+        updateCartBadge();
+        renderCart();
+      }
+    }
+
+    function removeCartItem(id) {
+      let c = JSON.parse(localStorage.getItem('ld_cart') || '[]');
+      c = c.filter(i => i.id !== id);
+      localStorage.setItem('ld_cart', JSON.stringify(c));
+      cart = c;
+      updateCartBadge();
+      renderCart();
+    }
+
+    function goToCheckout() {
+      if (!requireAuth('checkout')) return;
+      window.location.href = 'checkout.html';
+    }
+  </script>
+</body>
+</html>

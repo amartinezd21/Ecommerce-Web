@@ -1,0 +1,22 @@
+# Ignore all files by default
+*
+!.gitignore
+!*/
+
+# Allow HTML, JS, and CSS files
+!*.html
+!*.js
+!*.css
+
+# Ignore common non-code files
+*.otf
+*.ttf
+*.woff
+*.woff2
+*.jpeg
+*.jpg
+*.png
+*.gif
+*.svg
+*.md
+.DS_Store

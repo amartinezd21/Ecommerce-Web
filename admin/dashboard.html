@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <script src="../assets/js/admin-guard.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Panel de Administración — Loja do Desbravador" />
+  <title>Dashboard Admin — Loja do Desbravador</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/admin.css" />
+  <link rel="icon" href="../assets/img/logo-icon.png" type="image/png" />
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="admin-body">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-logo">
+      <img src="../assets/img/logo-icon.png" alt="Logo" />
+      <span>Admin<br/>Panel</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="sidebar-section">Principal</div>
+      <a href="dashboard.html" class="active" id="nav-dashboard">
+        <i class="fas fa-chart-pie"></i> Dashboard
+      </a>
+      <a href="products.html" id="nav-products">
+        <i class="fas fa-box-open"></i> Productos
+      </a>
+      <a href="orders.html" id="nav-orders">
+        <i class="fas fa-receipt"></i> Pedidos
+      </a>
+      <a href="users.html" id="nav-users">
+        <i class="fas fa-users"></i> Usuarios
+      </a>
+      <a href="inventory.html" id="nav-inventory">
+        <i class="fas fa-warehouse"></i> Inventario
+      </a>
+
+      <div class="sidebar-section">Configuración</div>
+      <a href="categories.html" id="nav-categories">
+        <i class="fas fa-tags"></i> Categorías
+      </a>
+      <a href="reports.html" id="nav-reports">
+        <i class="fas fa-chart-bar"></i> Reportes
+      </a>
+      <a href="settings.html" id="nav-settings">
+        <i class="fas fa-cog"></i> Configuración
+      </a>
+      <a href="../index.html" id="nav-store">
+        <i class="fas fa-store"></i> Ver Tienda
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a href="../pages/login.html" id="logoutBtn">
+        <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+      </a>
+    </div>
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <main class="admin-main">
+
+    <!-- Top Bar -->
+    <header class="admin-topbar">
+      <div class="topbar-left">
+        <button id="sidebarToggle" style="background:none;border:none;cursor:pointer;font-size:1.1rem;color:#5A5A72;padding:4px;">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div>
+          <h2>Dashboard</h2>
+          <div class="breadcrumb-admin">Admin / <span>Inicio</span></div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-badge">
+          <i class="fas fa-bell"></i>
+          <span class="dot"></span>
+        </div>
+        <div class="topbar-badge">
+          <i class="fas fa-envelope"></i>
+        </div>
+        <div class="admin-avatar" title="Administrador">A</div>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <div class="admin-content">
+
+      <!-- Welcome -->
+      <div style="margin-bottom:24px;">
+        <h1 style="font-family:'Azonix',sans-serif;font-size:1.4rem;color:#1A1A2E;margin-bottom:4px;">
+          Bienvenido al Panel <span style="color:#0D6EBE;">Admin</span>
+        </h1>
+        <p style="color:#8C8C8C;font-size:.875rem;">Aquí tienes un resumen de tu tienda en tiempo real.</p>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-card-header">
+            <label>Ventas Totales</label>
+            <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+          </div>
+          <div class="stat-value" id="statRevenue">$0</div>
+          <div class="stat-change up"><i class="fas fa-arrow-up"></i> +12.5% vs mes anterior</div>
+        </div>
+        <div class="stat-card success">
+          <div class="stat-card-header">
+            <label>Pedidos</label>
+            <div class="stat-icon success"><i class="fas fa-receipt"></i></div>
+          </div>
+          <div class="stat-value" id="statOrders">0</div>
+          <div class="stat-change up"><i class="fas fa-arrow-up"></i> +8.2% vs mes anterior</div>
+        </div>
+        <div class="stat-card warning">
+          <div class="stat-card-header">
+            <label>Usuarios</label>
+            <div class="stat-icon warning"><i class="fas fa-users"></i></div>
+          </div>
+          <div class="stat-value" id="statUsers">0</div>
+          <div class="stat-change up"><i class="fas fa-arrow-up"></i> +24.1% vs mes anterior</div>
+        </div>
+        <div class="stat-card danger">
+          <div class="stat-card-header">
+            <label>Stock Bajo</label>
+            <div class="stat-icon danger"><i class="fas fa-exclamation-triangle"></i></div>
+          </div>
+          <div class="stat-value" id="statLowStock">3</div>
+          <div class="stat-change down"><i class="fas fa-arrow-down"></i> Requiere atención</div>
+        </div>
+      </div>
+
+      <!-- Charts + Recent Orders -->
+      <div class="admin-grid-3">
+
+        <!-- Sales Chart -->
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h3><i class="fas fa-chart-line" style="color:#0D6EBE;margin-right:8px;"></i>Ventas Mensuales</h3>
+            <div style="display:flex;gap:8px;">
+              <button class="btn-admin outline sm">Semana</button>
+              <button class="btn-admin primary sm">Mes</button>
+            </div>
+          </div>
+          <div class="admin-card-body">
+            <canvas id="salesChart" height="100"></canvas>
+          </div>
+        </div>
+
+        <!-- Recent Orders -->
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h3><i class="fas fa-clock" style="color:#0D6EBE;margin-right:8px;"></i>Pedidos Recientes</h3>
+            <a href="orders.html" class="btn-admin outline sm">Ver todos</a>
+          </div>
+          <div class="admin-card-body" style="padding:16px 22px;">
+            <div id="recentOrdersList"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Products Table -->
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3><i class="fas fa-box-open" style="color:#0D6EBE;margin-right:8px;"></i>Productos Destacados</h3>
+          <a href="products.html" class="btn-admin primary sm"><i class="fas fa-plus"></i> Agregar</a>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="admin-table" id="productsTable">
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th>Categoría</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="productsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div><!-- /admin-content -->
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+  <script src="../assets/js/supabase.js"></script>
+  <script src="../assets/js/admin-data.js"></script>
+  <script>
+
+    /* ---- INIT ---- */
+    document.addEventListener('DOMContentLoaded', () => {
+      refreshDashboard();
+      initSidebarToggle();
+      adminLogout();
+      
+      // Real-time listener
+      window.addEventListener('ld_data_changed', (e) => {
+        if ([DB_KEYS.PRODUCTS, DB_KEYS.ORDERS, DB_KEYS.USERS].includes(e.detail?.key)) {
+          refreshDashboard();
+        }
+      });
+      window.addEventListener('storage', (e) => {
+        if ([DB_KEYS.PRODUCTS, DB_KEYS.ORDERS, DB_KEYS.USERS].includes(e.key)) {
+          refreshDashboard();
+        }
+      });
+    });
+
+    function refreshDashboard() {
+      loadStats();
+      renderRecentOrders();
+      renderProductsTable();
+      // Chart remains static for now or can be improved later
+      if (!window.mySalesChart) initSalesChart();
+    }
+
+    function loadStats() {
+      const products = DataManager.get(DB_KEYS.PRODUCTS);
+      const orders = DataManager.get(DB_KEYS.ORDERS);
+      const users = DataManager.get(DB_KEYS.USERS);
+      
+      const totalRevenue = orders.filter(o => o.status === 'paid' || o.status === 'shipped').reduce((s, o) => s + o.total, 0);
+      const lowStock = products.filter(p => p.stock < 5).length;
+
+      document.getElementById('statRevenue').textContent = '$' + totalRevenue.toLocaleString('es-CO');
+      document.getElementById('statOrders').textContent = orders.length;
+      document.getElementById('statUsers').textContent = users.length;
+      document.getElementById('statLowStock').textContent = lowStock;
+    }
+
+    function renderRecentOrders() {
+      const orders = DataManager.get(DB_KEYS.ORDERS);
+      const container = document.getElementById('recentOrdersList');
+      
+      if (orders.length === 0) {
+        container.innerHTML = '<p style="text-align:center;color:#8C8C8C;padding:20px;">No hay pedidos recientes</p>';
+        return;
+      }
+
+      container.innerHTML = orders.slice(-5).reverse().map(o => `
+        <div class="order-row">
+          <div class="order-id">${o.id}</div>
+          <div class="order-user">
+            ${o.user || o.shipping?.name || '---'}
+            <small>${o.email || o.shipping?.email || ''}</small>
+          </div>
+          <span class="badge-status ${o.status}">${STATUS_LABELS[o.status] || o.status}</span>
+          <div class="order-total">$${(o.total || 0).toLocaleString('es-CO')}</div>
+        </div>`).join('');
+    }
+
+    function renderProductsTable() {
+      const products = DataManager.get(DB_KEYS.PRODUCTS);
+      const tbody = document.getElementById('productsTableBody');
+      
+      tbody.innerHTML = products.slice(0, 5).map(p => `
+        <tr>
+          <td>
+            <div class="product-cell">
+              <img src="${p.image}" class="product-thumb" alt="${p.name}" />
+              <div>
+                <strong>${p.name}</strong>
+                <small>#${p.id}</small>
+              </div>
+            </div>
+          </td>
+          <td>${p.category}</td>
+          <td style="font-weight:600;color:#0D6EBE;">$${p.price.toLocaleString('es-CO')}</td>
+          <td>
+            <span style="color:${p.stock === 0 ? '#EF4444' : p.stock < 5 ? '#F59E0B' : '#22C55E'};font-weight:700;">
+              ${p.stock === 0 ? 'Agotado' : p.stock + ' uds'}
+            </span>
+          </td>
+          <td><span class="badge-status ${p.status ? 'active' : 'inactive'}">${p.status ? 'Activo' : 'Inactivo'}</span></td>
+          <td>
+            <div style="display:flex;gap:6px;">
+              <a href="products.html" class="btn-admin outline sm"><i class="fas fa-pen"></i></a>
+            </div>
+          </td>
+        </tr>`).join('');
+    }
+
+    function initSalesChart() {
+      const ctx = document.getElementById('salesChart').getContext('2d');
+      window.mySalesChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'],
+          datasets: [{
+            label: 'Ventas',
+            data: [820000, 1100000, 950000, 1400000, 1200000, 1750000, 1600000, 2100000, 1900000, 2400000, 2200000, 2847600],
+            borderColor: '#0D6EBE',
+            backgroundColor: 'rgba(13,110,190,.08)',
+            borderWidth: 2.5,
+            pointBackgroundColor: '#0D6EBE',
+            pointRadius: 4,
+            pointHoverRadius: 6,
+            fill: true,
+            tension: 0.4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: {
+              grid: { color: '#F0F0F5' },
+              ticks: {
+                color: '#8C8C8C', font: { size: 11 },
+                callback: v => '$' + (v/1000).toFixed(0) + 'K'
+              }
+            },
+            x: { grid: { display: false }, ticks: { color: '#8C8C8C', font: { size: 11 } } }
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>

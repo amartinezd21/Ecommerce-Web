@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — Loja do Desbravador</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/products.css" />
+  <link rel="stylesheet" href="../assets/css/responsive.css" />
+  <link rel="icon" href="../assets/img/logo-icon.png" type="image/png" />
+  <style>
+    .ck-page { margin-top: var(--header-h); min-height: 100vh; background: #F4F6FA; }
+    .ck-container { max-width: 1100px; margin: 0 auto; padding: 32px 20px 60px; }
+    .ck-steps { display:flex; justify-content:center; gap:0; margin-bottom:32px; }
+    .ck-step { display:flex; align-items:center; gap:8px; font-size:.82rem; font-weight:600; color:#B0B0C0; position:relative; }
+    .ck-step.active { color: var(--blue-primary); }
+    .ck-step.done { color: #22C55E; }
+    .ck-step .num { width:30px; height:30px; border-radius:50%; border:2px solid currentColor; display:flex; align-items:center; justify-content:center; font-size:.8rem; font-weight:700; }
+    .ck-step.active .num { background: var(--blue-primary); color:#fff; border-color: var(--blue-primary); }
+    .ck-step.done .num { background: #22C55E; color:#fff; border-color: #22C55E; }
+    .ck-step-line { width:60px; height:2px; background:#E2E2EA; margin:0 12px; }
+    .ck-step-line.done { background: #22C55E; }
+
+    .ck-grid { display:grid; grid-template-columns:1fr 380px; gap:28px; }
+    .ck-card { background:#fff; border-radius:16px; padding:28px; box-shadow:0 2px 12px rgba(0,0,0,.04); }
+    .ck-card h3 { font-family:'Inter',sans-serif; font-size:1rem; font-weight:700; margin-bottom:20px; display:flex; align-items:center; gap:10px; }
+    .ck-card h3 i { color: var(--blue-primary); }
+
+    .ck-field { margin-bottom:16px; }
+    .ck-field label { display:block; font-size:.78rem; font-weight:600; color:#5A5A72; margin-bottom:6px; }
+    .ck-field input, .ck-field select { width:100%; padding:11px 14px; border:2px solid #E2E2EA; border-radius:10px; font-size:.87rem; outline:none; transition:.2s; font-family:'Inter',sans-serif; }
+    .ck-field input:focus, .ck-field select:focus { border-color: var(--blue-primary); box-shadow:0 0 0 3px rgba(13,110,190,.1); }
+    .ck-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+
+    .ck-payment-opts { display:flex; flex-direction:column; gap:10px; }
+    .ck-pay-opt { border:2px solid #E2E2EA; border-radius:12px; padding:16px; display:flex; align-items:center; gap:14px; cursor:pointer; transition:.2s; }
+    .ck-pay-opt:hover { border-color: var(--blue-primary); }
+    .ck-pay-opt.selected { border-color: var(--blue-primary); background:rgba(13,110,190,.03); }
+    .ck-pay-opt input[type=radio] { accent-color: var(--blue-primary); width:18px; height:18px; }
+    .ck-pay-opt .pay-icon { font-size:1.4rem; width:36px; text-align:center; }
+    .ck-pay-opt .pay-label { font-size:.87rem; font-weight:600; }
+    .ck-pay-opt .pay-desc { font-size:.75rem; color:#8C8C8C; }
+
+    .ck-summary-item { display:flex; gap:12px; align-items:center; padding:12px 0; border-bottom:1px solid #F0F2F5; }
+    .ck-summary-item:last-of-type { border:none; }
+    .ck-summary-item img { width:56px; height:56px; object-fit:cover; border-radius:10px; background:#F0F2F5; }
+    .ck-summary-item .si-name { font-size:.85rem; font-weight:600; flex:1; }
+    .ck-summary-item .si-qty { font-size:.78rem; color:#8C8C8C; }
+    .ck-summary-item .si-price { font-size:.87rem; font-weight:700; color: var(--blue-primary); white-space:nowrap; }
+
+    .ck-totals { margin-top:16px; border-top:2px solid #F0F2F5; padding-top:16px; }
+    .ck-totals .row { display:flex; justify-content:space-between; font-size:.87rem; color:#5A5A72; margin-bottom:8px; }
+    .ck-totals .row.total { font-size:1.1rem; font-weight:700; color:#1A1A2E; margin-top:12px; padding-top:12px; border-top:2px solid #E2E2EA; }
+    .ck-totals .row.total span:last-child { font-family:'Azonix',sans-serif; color: var(--blue-primary); }
+
+    .ck-coupon { display:flex; gap:8px; margin:16px 0; }
+    .ck-coupon input { flex:1; padding:10px 14px; border:2px solid #E2E2EA; border-radius:10px; font-size:.82rem; outline:none; }
+    .ck-coupon button { padding:10px 18px; background: var(--gray-900); color:#fff; border:none; border-radius:10px; font-weight:600; font-size:.82rem; cursor:pointer; transition:.2s; }
+    .ck-coupon button:hover { background: var(--blue-primary); }
+
+    .ck-btn { width:100%; padding:14px; background: var(--blue-primary); color:#fff; border:none; border-radius:12px; font-size:.95rem; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:10px; transition:.2s; margin-top:16px; }
+    .ck-btn:hover { background:#0956A0; transform:translateY(-1px); box-shadow:0 4px 16px rgba(13,110,190,.3); }
+    .ck-btn:disabled { background:#B0B0C0; cursor:not-allowed; transform:none; box-shadow:none; }
+    .ck-secure { text-align:center; margin-top:12px; font-size:.75rem; color:#8C8C8C; display:flex; align-items:center; justify-content:center; gap:6px; }
+
+    /* Success overlay */
+    .ck-success { display:none; position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:600; align-items:center; justify-content:center; }
+    .ck-success-card { background:#fff; border-radius:20px; padding:48px; max-width:460px; text-align:center; animation: pdSlideUp .4s ease; }
+    .ck-success-card .check { width:80px; height:80px; border-radius:50%; background:#22C55E; color:#fff; font-size:2.2rem; display:flex; align-items:center; justify-content:center; margin:0 auto 20px; }
+    .ck-success-card h2 { font-family:'Azonix',sans-serif; font-size:1.2rem; margin-bottom:8px; }
+    .ck-success-card p { color:#5A5A72; font-size:.9rem; line-height:1.6; margin-bottom:6px; }
+    .ck-success-card .order-num { font-family:'Azonix',sans-serif; font-size:1.1rem; color:var(--blue-primary); margin:16px 0; }
+
+    @media(max-width:768px) {
+      .ck-grid { grid-template-columns:1fr; }
+      .ck-row { grid-template-columns:1fr; }
+      .ck-steps { flex-wrap:wrap; gap:8px; }
+      .ck-step-line { width:30px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header" id="mainHeader">
+    <div class="container">
+      <a href="../index.html" class="header-logo"><img src="../assets/img/logo-icon.png" alt="Logo" style="height:44px;" /></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="../index.html">Inicio</a>
+        <a href="products.html">Productos</a>
+        <a href="cart.html">Carrito</a>
+      </nav>
+      <div class="header-actions">
+        <a href="cart.html" class="btn-icon cart-badge" id="cartBtn"><i class="fas fa-shopping-bag"></i><span class="count" id="cartCount">0</span></a>
+        <a href="login.html" class="btn btn-primary btn-login" id="loginBtn"><i class="fas fa-sign-in-alt"></i> Ingresar</a>
+        <button class="menu-toggle" id="menuToggle"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="ck-page">
+    <div class="ck-container">
+      <!-- Steps -->
+      <div class="ck-steps">
+        <div class="ck-step done"><span class="num"><i class="fas fa-check"></i></span> Carrito</div>
+        <div class="ck-step-line done"></div>
+        <div class="ck-step active" id="stepShipping"><span class="num">2</span> Envío</div>
+        <div class="ck-step-line" id="line2"></div>
+        <div class="ck-step" id="stepPayment"><span class="num">3</span> Pago</div>
+        <div class="ck-step-line" id="line3"></div>
+        <div class="ck-step" id="stepConfirm"><span class="num">4</span> Confirmación</div>
+      </div>
+
+      <div class="ck-grid">
+        <!-- Left: Forms -->
+        <div>
+          <!-- Step 2: Shipping -->
+          <div class="ck-card" id="shippingCard">
+            <h3><i class="fas fa-truck"></i> Información de Envío</h3>
+            <form id="shippingForm">
+              <div class="ck-row">
+                <div class="ck-field"><label>Nombre *</label><input id="sName" type="text" required placeholder="Tu nombre" /></div>
+                <div class="ck-field"><label>Apellido *</label><input id="sLast" type="text" required placeholder="Tu apellido" /></div>
+              </div>
+              <div class="ck-field"><label>Email *</label><input id="sEmail" type="email" required placeholder="correo@ejemplo.com" /></div>
+              <div class="ck-field"><label>Teléfono *</label><input id="sPhone" type="tel" required placeholder="+57 300 123 4567" /></div>
+              <div class="ck-field"><label>Dirección *</label><input id="sAddress" type="text" required placeholder="Calle, número, barrio" /></div>
+              <div class="ck-row">
+                <div class="ck-field"><label>Ciudad *</label><input id="sCity" type="text" required placeholder="Ciudad" /></div>
+                <div class="ck-field"><label>Departamento / Estado</label>
+                  <select id="sState"><option value="">Seleccionar...</option><option>Antioquia</option><option>Bogotá D.C.</option><option>Valle del Cauca</option><option>Cundinamarca</option><option>Santander</option><option>Atlántico</option><option>Otro</option></select>
+                </div>
+              </div>
+              <div class="ck-row">
+                <div class="ck-field"><label>Código Postal</label><input id="sZip" type="text" placeholder="110111" /></div>
+                <div class="ck-field"><label>País</label><input id="sCountry" type="text" value="Colombia" readonly style="background:#F8F8FB;" /></div>
+              </div>
+              <div class="ck-field" style="margin-top:4px;">
+                <label>Notas del pedido</label>
+                <input id="sNotes" type="text" placeholder="Instrucciones especiales de entrega (opcional)" />
+              </div>
+              <button type="submit" class="ck-btn"><i class="fas fa-arrow-right"></i> Continuar al Pago</button>
+            </form>
+          </div>
+
+          <!-- Step 3: Payment -->
+          <div class="ck-card" id="paymentCard" style="display:none;">
+            <h3><i class="fas fa-credit-card"></i> Método de Pago</h3>
+            <div class="ck-payment-opts" id="paymentOpts">
+              <label class="ck-pay-opt selected" onclick="selectPay(this)">
+                <input type="radio" name="payMethod" value="card" checked />
+                <span class="pay-icon"><i class="fas fa-credit-card" style="color:#0D6EBE;"></i></span>
+                <div><div class="pay-label">Tarjeta de Crédito / Débito</div><div class="pay-desc">Visa, Mastercard, American Express</div></div>
+              </label>
+              <label class="ck-pay-opt" onclick="selectPay(this)">
+                <input type="radio" name="payMethod" value="pse" />
+                <span class="pay-icon"><i class="fas fa-university" style="color:#22C55E;"></i></span>
+                <div><div class="pay-label">PSE - Débito Bancario</div><div class="pay-desc">Transferencia directa desde tu banco</div></div>
+              </label>
+              <label class="ck-pay-opt" onclick="selectPay(this)">
+                <input type="radio" name="payMethod" value="cash" />
+                <span class="pay-icon"><i class="fas fa-money-bill-wave" style="color:#F59E0B;"></i></span>
+                <div><div class="pay-label">Efectivo (Efecty / Baloto)</div><div class="pay-desc">Paga en puntos autorizados</div></div>
+              </label>
+              <label class="ck-pay-opt" onclick="selectPay(this)">
+                <input type="radio" name="payMethod" value="whatsapp" />
+                <span class="pay-icon"><i class="fab fa-whatsapp" style="color:#25D366;"></i></span>
+                <div><div class="pay-label">Coordinar por WhatsApp</div><div class="pay-desc">Acordar pago directamente con la tienda</div></div>
+              </label>
+            </div>
+
+            <!-- Card fields (shown only for card) -->
+            <div id="cardFields" style="margin-top:20px;">
+              <div class="ck-field"><label>Número de tarjeta *</label><input id="pCardNum" type="text" placeholder="0000 0000 0000 0000" maxlength="19" oninput="formatCard(this)" /></div>
+              <div class="ck-row">
+                <div class="ck-field"><label>Vencimiento *</label><input id="pExpiry" type="text" placeholder="MM/AA" maxlength="5" oninput="formatExpiry(this)" /></div>
+                <div class="ck-field"><label>CVV *</label><input id="pCvv" type="password" placeholder="•••" maxlength="4" /></div>
+              </div>
+              <div class="ck-field"><label>Nombre en la tarjeta *</label><input id="pCardName" type="text" placeholder="NOMBRE APELLIDO" style="text-transform:uppercase;" /></div>
+            </div>
+
+            <div style="display:flex;gap:10px;margin-top:20px;">
+              <button class="ck-btn" style="background:#5A5A72;flex:.4;" onclick="goToStep(2)"><i class="fas fa-arrow-left"></i> Volver</button>
+              <button class="ck-btn" style="flex:1;" onclick="confirmOrder()"><i class="fas fa-lock"></i> Confirmar Pedido</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Summary -->
+        <div>
+          <div class="ck-card" style="position:sticky;top:100px;">
+            <h3><i class="fas fa-receipt"></i> Resumen del Pedido</h3>
+            <div id="ckItems"></div>
+            <div class="ck-coupon">
+              <input type="text" placeholder="Código de descuento" id="couponInput" />
+              <button onclick="applyCoupon()">Aplicar</button>
+            </div>
+            <div id="couponMsg" style="font-size:.78rem;margin-bottom:8px;"></div>
+            <div class="ck-totals" id="ckTotals"></div>
+            <div class="ck-secure"><i class="fas fa-shield-alt"></i> Compra 100% segura — Datos encriptados</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Success Modal -->
+  <div class="ck-success" id="successModal">
+    <div class="ck-success-card">
+      <div class="check"><i class="fas fa-check"></i></div>
+      <h2>¡Pedido Confirmado!</h2>
+      <p>Tu pedido ha sido procesado exitosamente.</p>
+      <div class="order-num" id="orderNumber">Pedido #LD-000000</div>
+      <p style="font-size:.82rem;color:#8C8C8C;">Recibirás un correo de confirmación con los detalles de tu compra y la información de seguimiento.</p>
+      <div style="display:flex;gap:10px;margin-top:24px;justify-content:center;flex-wrap:wrap;" id="successActions">
+        <a href="../index.html" class="ck-btn" style="width:auto;padding:12px 28px;text-decoration:none;"><i class="fas fa-home"></i> Ir al Inicio</a>
+        <a href="products.html" class="ck-btn" style="width:auto;padding:12px 28px;background:#22C55E;text-decoration:none;"><i class="fas fa-store"></i> Seguir Comprando</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+  <script src="../assets/js/supabase.js"></script>
+  <script src="../assets/js/admin-data.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script>
+    let currentStep = 2;
+    let discount = 0;
+    const cartData = JSON.parse(localStorage.getItem('ld_cart') || '[]');
+
+    // Redirect if empty cart
+    if (!cartData.length) { window.location.href = 'cart.html'; }
+
+    // Pre-fill email from session
+    const user = JSON.parse(localStorage.getItem('ld_user') || 'null');
+    if (user?.email) document.getElementById('sEmail').value = user.email;
+
+    // Render summary
+    function renderSummary() {
+      const items = document.getElementById('ckItems');
+      items.innerHTML = cartData.map(ci => {
+        const p = getProducts().find(x => x.id === ci.id);
+        if (!p) return '';
+        return `<div class="ck-summary-item">
+          <img src="${p.image}" alt="${p.name}" />
+          <div class="si-name">${p.name}<div class="si-qty">Cant: ${ci.qty}</div></div>
+          <div class="si-price">$${(p.price * ci.qty).toLocaleString('es-CO')}</div>
+        </div>`;
+      }).join('');
+
+      const subtotal = cartData.reduce((s, ci) => {
+        const p = getProducts().find(x => x.id === ci.id);
+        return p ? s + p.price * ci.qty : s;
+      }, 0);
+      const settings_s = getSettings(); const shipping = settings_s.freeShippingEnabled && subtotal >= settings_s.freeShippingMin ? 0 : settings_s.shippingCost;
+      const discountAmt = Math.round(subtotal * discount);
+      const total = subtotal - discountAmt + shipping;
+
+      document.getElementById('ckTotals').innerHTML = `
+        <div class="row"><span>Subtotal</span><span>$${subtotal.toLocaleString('es-CO')}</span></div>
+        ${discount > 0 ? `<div class="row" style="color:#22C55E;"><span>Descuento (${discount*100}%)</span><span>-$${discountAmt.toLocaleString('es-CO')}</span></div>` : ''}
+        <div class="row"><span>Envío</span><span>${shipping === 0 ? '<span style="color:#22C55E;font-weight:600;">Gratis</span>' : '$' + shipping.toLocaleString('es-CO')}</span></div>
+        <div class="row total"><span>Total</span><span>$${total.toLocaleString('es-CO')}</span></div>
+      `;
+    }
+    renderSummary();
+
+    // Steps navigation
+    function goToStep(step) {
+      currentStep = step;
+      document.getElementById('shippingCard').style.display = step === 2 ? 'block' : 'none';
+      document.getElementById('paymentCard').style.display = step === 3 ? 'block' : 'none';
+
+      // Update step indicators
+      const steps = [null, null, 'stepShipping', 'stepPayment', 'stepConfirm'];
+      const lines = [null, null, 'line2', 'line3'];
+      for (let i = 2; i <= 4; i++) {
+        const el = document.getElementById(steps[i]);
+        if (!el) continue;
+        el.classList.remove('active', 'done');
+        if (i < step) el.classList.add('done');
+        else if (i === step) el.classList.add('active');
+      }
+      for (let i = 2; i <= 3; i++) {
+        const ln = document.getElementById(lines[i]);
+        if (ln) { ln.classList.toggle('done', i < step); }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Shipping form
+    document.getElementById('shippingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      goToStep(3);
+    });
+
+    // Payment selection
+    function selectPay(el) {
+      document.querySelectorAll('.ck-pay-opt').forEach(o => o.classList.remove('selected'));
+      el.classList.add('selected');
+      const val = el.querySelector('input').value;
+      document.getElementById('cardFields').style.display = val === 'card' ? 'block' : 'none';
+    }
+
+    // Card formatting
+    function formatCard(input) {
+      let v = input.value.replace(/\D/g, '').substring(0, 16);
+      input.value = v.replace(/(.{4})/g, '$1 ').trim();
+    }
+    function formatExpiry(input) {
+      let v = input.value.replace(/\D/g, '').substring(0, 4);
+      if (v.length >= 3) v = v.substring(0,2) + '/' + v.substring(2);
+      input.value = v;
+    }
+
+    // Coupon
+    function applyCoupon() {
+      const code = document.getElementById('couponInput').value.trim().toUpperCase();
+      const msg = document.getElementById('couponMsg');
+      const coupons = { 'LOJA10': 0.10, 'DESBRAVADOR20': 0.20, 'PRIMERA': 0.15 };
+      if (coupons[code]) {
+        discount = coupons[code];
+        msg.innerHTML = `<span style="color:#22C55E;"><i class="fas fa-check-circle"></i> ¡Cupón aplicado! ${discount*100}% de descuento</span>`;
+      } else {
+        msg.innerHTML = `<span style="color:#EF4444;"><i class="fas fa-times-circle"></i> Cupón inválido</span>`;
+      }
+      renderSummary();
+    }
+
+    // Confirm
+    function confirmOrder() {
+      const method = document.querySelector('input[name=payMethod]:checked').value;
+      if (method === 'card') {
+        const num = document.getElementById('pCardNum').value.replace(/\s/g,'');
+        const exp = document.getElementById('pExpiry').value;
+        const cvv = document.getElementById('pCvv').value;
+        const name = document.getElementById('pCardName').value;
+        if (num.length < 16 || !exp || !cvv || !name) {
+          alert('Por favor completa todos los campos de la tarjeta.');
+          return;
+        }
+      }
+
+      // Generate order number
+      const orderNum = 'LD-' + Date.now().toString().slice(-6);
+      document.getElementById('orderNumber').textContent = 'Pedido #' + orderNum;
+
+      // Calculate total from cart
+      const subtotal = cartData.reduce((s, ci) => {
+        const p = getProducts().find(x => x.id === ci.id);
+        return p ? s + p.price * ci.qty : s;
+      }, 0);
+      const settings_s = getSettings(); const shippingCost = settings_s.freeShippingEnabled && subtotal >= settings_s.freeShippingMin ? 0 : settings_s.shippingCost;
+      const discountAmt = Math.round(subtotal * discount);
+      const total = subtotal - discountAmt + shippingCost;
+
+      // Save order
+      const orders = JSON.parse(localStorage.getItem('ld_orders') || '[]');
+      const shippingName = document.getElementById('sName').value + ' ' + document.getElementById('sLast').value;
+      orders.push({
+        id: orderNum,
+        date: new Date().toISOString(),
+        user: shippingName,
+        email: document.getElementById('sEmail').value,
+        items: cartData,
+        method,
+        total,
+        shipping: {
+          name: shippingName,
+          email: document.getElementById('sEmail').value,
+          phone: document.getElementById('sPhone').value,
+          address: document.getElementById('sAddress').value,
+          city: document.getElementById('sCity').value
+        },
+        status: 'pending'
+      });
+      localStorage.setItem('ld_orders', JSON.stringify(orders));
+
+      // Notify admin via cross-tab storage event
+      localStorage.setItem('ld_notification', JSON.stringify({ id: orderNum, time: Date.now() }));
+
+      // Clear cart
+      localStorage.setItem('ld_cart', '[]');
+      cart = [];
+      updateCartBadge();
+
+      // Update steps
+      goToStep(4);
+
+      // Update success actions for WhatsApp
+      const successActions = document.getElementById('successActions');
+      if (method === 'whatsapp') {
+        const waBtn = document.createElement('a');
+        waBtn.href = `https://wa.me/573128776492?text=Hola,%20acabo%20de%20realizar%20un%20pedido%20con%20el%20número%20${orderNum}.%20Quisiera%20coordinar%20el%20pago.`;
+        waBtn.target = "_blank";
+        waBtn.className = "ck-btn";
+        waBtn.style.cssText = "width:100%;background:#25D366;text-decoration:none;margin-top:10px;order:-1;";
+        waBtn.innerHTML = '<i class="fab fa-whatsapp"></i> Completar pago por WhatsApp';
+        successActions.prepend(waBtn);
+      }
+
+      // Show success
+      const modal = document.getElementById('successModal');
+      modal.style.display = 'flex';
+    }
+  </script>
+</body>
+</html>

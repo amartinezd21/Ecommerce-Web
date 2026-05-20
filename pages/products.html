@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explora todos nuestros productos — Loja do Desbravador" />
+  <title>Productos — Loja do Desbravador</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/products.css" />
+  <link rel="stylesheet" href="../assets/css/responsive.css" />
+  <link rel="icon" href="../assets/img/logo-icon.png" type="image/png" />
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="header" id="mainHeader">
+    <div class="container">
+      <a href="../index.html" class="header-logo">
+        <img src="../assets/img/logo-icon.png" alt="Loja do Desbravador" style="height:44px;" />
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="../index.html">Inicio</a>
+        <a href="products.html" class="active">Productos</a>
+        <a href="../index.html#categorias">Categorías</a>
+        <a href="../index.html#ofertas">Ofertas</a>
+        <a href="../index.html#contacto">Contacto</a>
+      </nav>
+      <div class="header-actions">
+        <div class="search-bar">
+          <i class="fas fa-search"></i>
+          <input type="text" placeholder="Buscar productos..." id="searchInput" />
+        </div>
+        <a href="cart.html" class="btn-icon cart-badge" id="cartBtn">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="count" id="cartCount">0</span>
+        </a>
+        <a href="login.html" class="btn btn-primary btn-login" id="loginBtn">
+          <i class="fas fa-sign-in-alt"></i> Ingresar
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Menú">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <!-- Page Hero -->
+    <section class="page-hero">
+      <div class="container">
+        <h1>Nuestros Productos</h1>
+        <div class="breadcrumb">
+          <a href="../index.html">Inicio</a>
+          <i class="fas fa-chevron-right" style="font-size:.6rem;"></i>
+          <span>Productos</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Content -->
+    <section class="section" style="padding-top:var(--sp-8);">
+      <div class="container">
+        <!-- Toolbar -->
+        <div class="products-toolbar">
+          <div class="results-count">
+            Mostrando <strong id="resultsCount">8</strong> productos
+          </div>
+          <div class="toolbar-actions">
+            <select id="sortSelect">
+              <option value="featured">Destacados</option>
+              <option value="price-low">Precio: menor a mayor</option>
+              <option value="price-high">Precio: mayor a menor</option>
+              <option value="newest">Más recientes</option>
+              <option value="rating">Mejor valorados</option>
+            </select>
+            <div class="view-toggle">
+              <button class="active" id="gridView"><i class="fas fa-grip"></i></button>
+              <button id="listView"><i class="fas fa-list"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="products-layout">
+          <!-- Filters Sidebar -->
+          <aside class="filters-sidebar">
+            <div class="filter-group">
+              <h4>Categorías <i class="fas fa-chevron-down" style="font-size:.7rem;"></i></h4>
+              <ul>
+                <li><label><input type="checkbox" /> Camisetas <span>(24)</span></label></li>
+                <li><label><input type="checkbox" /> Chaquetas <span>(12)</span></label></li>
+                <li><label><input type="checkbox" /> Calzado <span>(18)</span></label></li>
+                <li><label><input type="checkbox" /> Accesorios <span>(31)</span></label></li>
+                <li><label><input type="checkbox" /> Gorras <span>(9)</span></label></li>
+                <li><label><input type="checkbox" /> Bolsos <span>(7)</span></label></li>
+                <li><label><input type="checkbox" /> Relojes <span>(15)</span></label></li>
+                <li><label><input type="checkbox" /> Joyería <span>(6)</span></label></li>
+              </ul>
+            </div>
+          </aside>
+
+          <!-- Products Grid -->
+          <div>
+            <div class="products-grid" id="allProductsContainer">
+              <!-- Loaded by JS -->
+            </div>
+            <div class="pagination">
+              <button><i class="fas fa-chevron-left"></i></button>
+              <button class="active">1</button>
+              <button>2</button>
+              <button>3</button>
+              <button><i class="fas fa-chevron-right"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <img src="../assets/img/logo-icon.png" alt="Loja do Desbravador" style="height:44px;" />
+          <p>Tu destino para encontrar los mejores productos con la mejor calidad.</p>
+          <div class="footer-social">
+            <a href="https://www.instagram.com/loja_do_desbravador/" target="_blank" rel="noopener"
+              aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.tiktok.com/@camisup36" target="_blank" rel="noopener" aria-label="TikTok"><i
+                class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Tienda</h4>
+          <ul>
+            <li><a href="products.html">Productos</a></li>
+            <li><a href="#">Ofertas</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Cuenta</h4>
+          <ul>
+            <li><a href="profile.html">Mi perfil</a></li>
+            <li><a href="cart.html">Carrito</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Ayuda</h4>
+          <ul>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Contacto</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Loja do Desbravador. Todos los derechos reservados.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Floating Button -->
+  <a href="https://wa.me/573128776492" class="whatsapp-float" target="_blank" rel="noopener"
+    aria-label="Contactar por WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+    <span class="tooltip">¿Necesitas ayuda?</span>
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+  <script src="../assets/js/supabase.js"></script>
+  <script src="../assets/js/admin-data.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      loadAllProducts();
+
+      // Also listen for data changes
+      window.addEventListener('ld_data_changed', loadAllProducts);
+    });
+
+    function loadAllProducts() {
+      const container = document.getElementById('allProductsContainer');
+      if (!container) return;
+      const products = typeof getActiveProducts === 'function' ? getActiveProducts() : [];
+      if (products.length > 0) {
+        container.innerHTML = products.map(renderProductCard).join('');
+        const counter = document.getElementById('resultsCount');
+        if (counter) counter.textContent = products.length;
+        setTimeout(initScrollAnimations, 50);
+      }
+
+      // Search
+      const searchInput = document.getElementById('searchInput');
+      if (searchInput && !searchInput._bound) {
+        searchInput._bound = true;
+        searchInput.addEventListener('input', () => {
+          const q = searchInput.value.toLowerCase();
+          const all = getActiveProducts();
+          const filtered = all.filter(p =>
+            p.name.toLowerCase().includes(q) ||
+            (p.category && p.category.toLowerCase().includes(q))
+          );
+          container.innerHTML = filtered.map(renderProductCard).join('');
+          const counter = document.getElementById('resultsCount');
+          if (counter) counter.textContent = filtered.length;
+          setTimeout(initScrollAnimations, 50);
+        });
+      }
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Loja do Desbravador — Tu tienda online con los mejores productos. Envío rápido, pagos seguros y las mejores ofertas." />
+  <title>Loja do Desbravador — Tienda Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+  <!-- Favicon: logo sin letras -->
+  <link rel="icon" href="assets/img/logo-icon.png" type="image/png" />
+</head>
+
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header" id="mainHeader">
+    <div class="container">
+      <a href="index.html" class="header-logo">
+        <!-- Logo sin letras -->
+        <img src="assets/img/logo-icon.png" alt="Loja do Desbravador" />
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="active">Inicio</a>
+        <a href="pages/products.html">Productos</a>
+        <a href="#categorias">Categorías</a>
+        <a href="#ofertas">Ofertas</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="search-bar" id="searchBar">
+          <i class="fas fa-search"></i>
+          <input type="text" placeholder="Buscar productos..." id="searchInput" />
+        </div>
+
+        <a href="pages/cart.html" class="btn-icon cart-badge" id="cartBtn">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="count" id="cartCount">0</span>
+        </a>
+
+        <a href="pages/login.html" class="btn btn-primary btn-login" id="loginBtn">
+          <i class="fas fa-sign-in-alt"></i> Ingresar
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-text">
+          <span class="badge"><i class="fas fa-bolt"></i> Nueva Temporada 2026</span>
+          <h1>Eleva tu estilo</h1>
+          <p>Explora nuestra colección exclusiva con envío gratis, devoluciones fáciles y los precios más competitivos
+            del mercado.</p>
+          <div class="hero-buttons">
+            <a href="pages/products.html" class="btn btn-primary btn-lg">
+              <i class="fas fa-store"></i> Explorar Tienda
+            </a>
+            <a href="#ofertas" class="btn btn-outline btn-lg" style="border-color:rgba(255,255,255,.3);color:#fff;">
+              <i class="fas fa-tags"></i> Ver Ofertas
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <div class="stat-number">2K+</div>
+              <div class="stat-label">Productos</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number">50+</div>
+              <div class="stat-label">Marcas</div>
+            </div>
+            <div class="stat">
+              <div class="stat-number">10K+</div>
+              <div class="stat-label">Clientes</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="floating-card">
+            <div style="text-align:center;">
+              <!-- Logo sin letras en la tarjeta flotante del hero -->
+              <img src="assets/img/logo-icon.png" alt="Logo"
+                style="height:90px;margin:0 auto 20px;display:block;filter:brightness(10);" />
+              <h3 style="color:#fff;font-size:1rem;margin-bottom:8px;">Envío Gratis</h3>
+              <p style="color:rgba(255,255,255,.6);font-size:.85rem;">En compras mayores a $150.000</p>
+              <div style="margin-top:20px;display:flex;gap:12px;justify-content:center;">
+                <span
+                  style="background:rgba(255,255,255,.1);padding:8px 16px;border-radius:8px;color:#3A8FD6;font-size:.8rem;font-weight:600;">
+                  <i class="fas fa-truck"></i> Express
+                </span>
+                <span
+                  style="background:rgba(255,255,255,.1);padding:8px 16px;border-radius:8px;color:#22C55E;font-size:.8rem;font-weight:600;">
+                  <i class="fas fa-shield-alt"></i> Seguro
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES BANNER ===== -->
+  <section class="features-banner">
+    <div class="container">
+      <div class="features-grid">
+        <div class="feature-item fade-in">
+          <div class="feature-icon"><i class="fas fa-truck-fast"></i></div>
+          <div>
+            <h4>Envío Gratis</h4>
+            <p>En compras +$150.000</p>
+          </div>
+        </div>
+        <div class="feature-item fade-in">
+          <div class="feature-icon"><i class="fas fa-shield-halved"></i></div>
+          <div>
+            <h4>Pago Seguro</h4>
+            <p>100% protegido</p>
+          </div>
+        </div>
+        <div class="feature-item fade-in">
+          <div class="feature-icon"><i class="fas fa-rotate-left"></i></div>
+          <div>
+            <h4>Devoluciones</h4>
+            <p>30 días para devolver</p>
+          </div>
+        </div>
+        <div class="feature-item fade-in">
+          <div class="feature-icon"><i class="fas fa-headset"></i></div>
+          <div>
+            <h4>Soporte 24/7</h4>
+            <p>Ayuda permanente</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CATEGORIES ===== -->
+  <section class="section" id="categorias">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2>Categorías</h2>
+        <a href="pages/products.html" class="view-all">Ver todas <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="categories-grid" id="categoriesContainer"></div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURED PRODUCTS ===== -->
+  <section class="section" id="destacados" style="background:var(--white);">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2>Productos Destacados</h2>
+        <a href="pages/products.html" class="view-all">Ver todos <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="products-grid" id="productsContainer"></div>
+    </div>
+  </section>
+
+  <!-- ===== PROMO BANNER (logo CON letras, según solicitud) ===== -->
+  <section class="section" id="ofertas">
+    <div class="container">
+      <div class="promo-banner fade-in">
+        <div>
+          <h2>Hasta 50% de Descuento</h2>
+          <p>Aprovecha nuestras ofertas exclusivas de temporada. Productos seleccionados con los mejores precios del
+            mercado.</p>
+          <a href="pages/products.html" class="btn btn-lg">
+            <i class="fas fa-fire"></i> Comprar Ahora
+          </a>
+        </div>
+        <div style="text-align:center;">
+          <!-- Logo CON letras solo aquí -->
+          <img src="assets/img/logo.png" alt="Loja do Desbravador"
+            style="height:160px;margin:0 auto;filter:brightness(10);opacity:.35;" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NEW ARRIVALS ===== -->
+  <section class="section" style="background:var(--white);">
+    <div class="container">
+      <div class="section-header fade-in">
+        <h2>Nuevos Ingresos</h2>
+        <a href="pages/products.html" class="view-all">Ver todos <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="products-grid" id="newArrivalsContainer"></div>
+    </div>
+  </section>
+
+  <!-- ===== NEWSLETTER ===== -->
+  <section class="newsletter" id="contacto">
+    <div class="container">
+      <h2 class="fade-in">Únete a nuestra comunidad</h2>
+      <p class="fade-in">Recibe ofertas exclusivas, nuevos lanzamientos y descuentos directamente en tu correo.</p>
+      <form class="newsletter-form fade-in" id="newsletterForm">
+        <input type="email" placeholder="tu@email.com" required />
+        <button type="submit" class="btn btn-primary">Suscribirse</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <!-- Logo sin letras en el footer -->
+          <img src="assets/img/logo-icon.png" alt="Loja do Desbravador" style="height:52px;" />
+          <p>Tu destino para encontrar los mejores productos con la mejor calidad y los precios más competitivos.</p>
+          <div class="footer-social">
+            <a href="https://www.instagram.com/loja_do_desbravador/" target="_blank" rel="noopener"
+              aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.tiktok.com/@camisup36" target="_blank" rel="noopener" aria-label="TikTok"><i
+                class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Tienda</h4>
+          <ul>
+            <li><a href="pages/products.html">Todos los productos</a></li>
+            <li><a href="#ofertas">Ofertas</a></li>
+            <li><a href="#destacados">Destacados</a></li>
+            <li><a href="#categorias">Categorías</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Cuenta</h4>
+          <ul>
+            <li><a href="pages/login.html">Iniciar sesión</a></li>
+            <li><a href="pages/register.html">Registrarse</a></li>
+            <li><a href="pages/cart.html">Carrito</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Ayuda</h4>
+          <ul>
+            <li><a href="#">Preguntas frecuentes</a></li>
+            <li><a href="#">Envíos</a></li>
+            <li><a href="#">Devoluciones</a></li>
+            <li><a href="#">Contacto</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Loja do Desbravador. Todos los derechos reservados.</span>
+        <span> <i class="fas fa-heart" style="color:var(--danger);"></i></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+  <script src="assets/js/supabase.js"></script>
+  <script src="assets/js/admin-data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+
+</html>

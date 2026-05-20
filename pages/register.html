@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Crear cuenta en Loja do Desbravador" />
+  <title>Registrarse — Loja do Desbravador</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="icon" href="../assets/img/logo-icon.png" type="image/png" />
+  <style>
+    body,
+    html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Inter', sans-serif;
+      background: #fff;
+    }
+
+    .split-layout {
+      display: flex;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    /* Left Side */
+    .split-left {
+      flex: 1;
+      background: linear-gradient(135deg, #0D6EBE, #0956A0);
+      color: white;
+      padding: 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .split-left::before {
+      content: '';
+      position: absolute;
+      top: -150px;
+      left: -100px;
+      width: 500px;
+      height: 500px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 50%;
+    }
+
+    .split-left::after {
+      content: '';
+      position: absolute;
+      bottom: -100px;
+      right: -150px;
+      width: 600px;
+      height: 600px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 50%;
+    }
+
+    .left-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 1;
+      text-decoration: none;
+      color: white;
+    }
+
+    .left-header img {
+      height: 42px;
+      background: white;
+      border-radius: 50%;
+      padding: 4px;
+    }
+
+    .left-header span {
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .left-content {
+      z-index: 1;
+      margin-top: -60px;
+    }
+
+    .left-content h1 {
+      font-size: 3.8rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      line-height: 1.1;
+      letter-spacing: -1px;
+    }
+
+    .left-content p {
+      font-size: 1.15rem;
+      opacity: 0.9;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+    }
+
+    .left-footer {
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .left-footer .line {
+      height: 2px;
+      width: 80px;
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    .left-footer span {
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+    }
+
+    /* Right Side */
+    .split-right {
+      flex: 1.2;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow-y: auto;
+    }
+
+    .lock-watermark {
+      position: absolute;
+      top: 40px;
+      right: 50px;
+      font-size: 6rem;
+      color: #F4F6FA;
+      z-index: 0;
+    }
+
+    .right-container {
+      width: 100%;
+      max-width: 440px;
+      padding: 40px;
+      z-index: 1;
+      margin: auto;
+    }
+
+    .right-container h2 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: #1A1A2E;
+      margin-bottom: 30px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 16px 24px;
+      border: 2px solid transparent;
+      border-radius: 30px;
+      background: #F4F6FA;
+      font-size: 0.95rem;
+      font-family: 'Inter', sans-serif;
+      color: #1A1A2E;
+      outline: none;
+      transition: 0.3s;
+      box-sizing: border-box;
+    }
+
+    .form-group input::placeholder {
+      color: #A0A0B0;
+      font-weight: 500;
+    }
+
+    .form-group input:focus {
+      border-color: rgba(13, 110, 190, 0.3);
+      background: #fff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    .terms {
+      font-size: 0.85rem;
+      color: #5A5A72;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .terms input {
+      width: 16px;
+      height: 16px;
+      accent-color: #0D6EBE;
+      cursor: pointer;
+    }
+
+    .terms a {
+      color: #0D6EBE;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .btn-continue {
+      width: 100%;
+      padding: 18px 24px;
+      border: none;
+      border-radius: 30px;
+      background: #0D6EBE;
+      color: white;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      margin-top: 10px;
+      box-shadow: 0 4px 14px rgba(13, 110, 190, 0.2);
+    }
+
+    .btn-continue:hover {
+      background: #0956A0;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(13, 110, 190, 0.3);
+    }
+
+    .btn-continue i {
+      position: absolute;
+      right: 24px;
+      font-size: 1.2rem;
+    }
+
+    .divider {
+      text-align: center;
+      margin: 24px 0;
+      font-size: 0.85rem;
+      color: #A0A0B0;
+      font-weight: 500;
+    }
+
+    .social-btn {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 30px;
+      color: #333;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      transition: 0.3s;
+    }
+
+    .social-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-google {
+      background: #fff;
+      border: 2px solid #E2E2EA;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .btn-google:hover {
+      border-color: #D1D5DB;
+      background: #F9FAFB;
+    }
+
+    .btn-google img {
+      width: 22px;
+    }
+
+    .auth-links {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 0.85rem;
+      color: #8C8C8C;
+    }
+
+    .auth-links a {
+      color: #0D6EBE;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .auth-links a:hover {
+      color: #0956A0;
+      text-decoration: underline;
+    }
+
+    @media(max-width: 900px) {
+      .split-layout {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+      }
+
+      .split-left {
+        padding: 40px 24px;
+        flex: none;
+        min-height: 40vh;
+        justify-content: center;
+      }
+
+      .left-header {
+        position: absolute;
+        top: 24px;
+        left: 24px;
+      }
+
+      .left-content {
+        margin-top: 60px;
+        margin-bottom: 40px;
+      }
+
+      .left-content h1 {
+        font-size: 2.8rem;
+      }
+
+      .left-footer {
+        display: none;
+      }
+
+      .lock-watermark {
+        display: none;
+      }
+
+      .right-container {
+        padding: 40px 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="split-layout">
+    <!-- Mitad Izquierda (Branding) -->
+    <div class="split-left">
+      <a href="../index.html" class="left-header">
+        <img src="../assets/img/logo-icon.png" alt="Logo" />
+        <span>LOJA DO DESBRAVADOR</span>
+      </a>
+
+      <div class="left-content">
+        <h1>Únete a nosotros ,</h1>
+        <p>Regístrate para comprar y acceder a ofertas exclusivas.</p>
+      </div>
+
+      <div class="left-footer">
+        <div class="line"></div>
+        <span>Eleva tu estilo</span>
+      </div>
+    </div>
+
+    <!-- Mitad Derecha (Formulario) -->
+    <div class="split-right">
+      <i class="fas fa-user-plus lock-watermark"></i>
+
+      <div class="right-container">
+        <h2>Crear Cuenta</h2>
+
+        <form id="registerForm">
+          <div class="form-group">
+            <input type="text" id="name" placeholder="Nombre Completo" required />
+          </div>
+          <div class="form-group">
+            <input type="email" id="email" placeholder="Correo Electrónico" required />
+          </div>
+          <div class="form-group">
+            <input type="tel" id="phone" placeholder="Número de Teléfono" />
+          </div>
+          <div class="form-group">
+            <input type="password" id="password" placeholder="Contraseña (Mín. 8 caracteres)" required minlength="8" />
+          </div>
+          <div class="form-group">
+            <input type="password" id="confirmPassword" placeholder="Confirmar Contraseña" required minlength="8" />
+          </div>
+
+          <div class="terms">
+            <input type="checkbox" required id="termsCheck" />
+            <label for="termsCheck">Acepto los <a href="#">Términos y Condiciones</a></label>
+          </div>
+
+          <button type="submit" class="btn-continue">
+            CREAR CUENTA <i class="fas fa-chevron-right"></i>
+          </button>
+        </form>
+
+        <div class="divider">o Conéctate con Google</div>
+
+        <button type="button" class="social-btn btn-google" onclick="loginWithGoogle()">
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" alt="Google" />
+          Registrarse con Google
+        </button>
+
+        <div class="auth-links">
+          ¿Ya tienes cuenta? <a href="login.html">Inicia sesión aquí</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+  <script src="../assets/js/supabase.js"></script>
+  <script src="../assets/js/auth.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Perfil — Loja do Desbravador</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="icon" href="../assets/img/logo-icon.png" type="image/png" />
+  <style>
+    body, html { margin: 0; padding: 0; font-family: 'Inter', sans-serif; background-color: #F4F6FA; color: #1A1A2E; }
+    
+    /* Header Simple */
+    .dashboard-header { background: #fff; padding: 16px 40px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+    .dashboard-header a.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 800; font-size: 1.2rem; color: #1A1A2E; letter-spacing: 1px; }
+    .dashboard-header a.logo img { height: 36px; }
+    .dashboard-header a.back { color: #0D6EBE; text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 8px; transition: 0.2s; }
+    .dashboard-header a.back:hover { color: #0956A0; transform: translateX(-4px); }
+
+    .user-dashboard { padding: 40px 20px; min-height: calc(100vh - 70px); }
+    .dashboard-container { display: flex; gap: 30px; max-width: 1100px; margin: 0 auto; }
+    
+    /* Sidebar */
+    .dashboard-sidebar { width: 280px; background: #fff; border-radius: 20px; padding: 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.03); align-self: flex-start; }
+    .sidebar-user { text-align: center; border-bottom: 1px solid #F4F6FA; padding-bottom: 24px; margin-bottom: 20px; }
+    .sidebar-user .avatar { width: 80px; height: 80px; background: linear-gradient(135deg, #0D6EBE, #4CC4FF); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; font-weight: 700; margin: 0 auto 16px; box-shadow: 0 8px 16px rgba(13,110,190,0.2); }
+    .sidebar-user h3 { margin: 0 0 4px; color: #1A1A2E; font-size: 1.2rem; font-weight: 700; }
+    .sidebar-user p { margin: 0; color: #8C8C8C; font-size: 0.9rem; }
+    
+    .sidebar-nav { display: flex; flex-direction: column; gap: 6px; }
+    .sidebar-nav a { display: flex; align-items: center; gap: 14px; padding: 14px 18px; color: #5A5A72; text-decoration: none; border-radius: 14px; font-weight: 600; font-size: 0.95rem; transition: 0.3s; }
+    .sidebar-nav a:hover { background: #F4F6FA; color: #0D6EBE; }
+    .sidebar-nav a.active { background: #0D6EBE; color: white; box-shadow: 0 4px 12px rgba(13,110,190,0.2); }
+    .sidebar-nav a i { font-size: 1.2rem; width: 24px; text-align: center; }
+    .sidebar-nav a.text-danger { color: #EF4444; margin-top: 16px; border-top: 1px solid #F4F6FA; padding-top: 20px; border-radius: 0; }
+    .sidebar-nav a.text-danger:hover { background: transparent; color: #DC2626; transform: translateX(4px); }
+    
+    /* Content */
+    .dashboard-content { flex: 1; background: #fff; border-radius: 20px; padding: 40px; box-shadow: 0 4px 20px rgba(0,0,0,0.03); }
+    .dashboard-content h2 { margin: 0 0 30px; color: #1A1A2E; font-size: 1.8rem; font-weight: 800; }
+    
+    /* Forms */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 30px; }
+    .form-group { display: flex; flex-direction: column; gap: 10px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label { font-size: 0.9rem; font-weight: 700; color: #1A1A2E; }
+    .form-group input { padding: 16px 20px; border: 2px solid #F4F6FA; border-radius: 14px; background: #F4F6FA; font-family: 'Inter', sans-serif; font-size: 0.95rem; color: #1A1A2E; outline: none; transition: 0.3s; }
+    .form-group input:focus { border-color: rgba(13,110,190,0.3); background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
+    
+    .btn-save { background: #0D6EBE; color: white; border: none; padding: 16px 32px; border-radius: 14px; font-size: 0.95rem; font-weight: 700; letter-spacing: 1px; cursor: pointer; transition: 0.3s; box-shadow: 0 4px 12px rgba(13,110,190,0.2); }
+    .btn-save:hover { background: #0956A0; transform: translateY(-2px); box-shadow: 0 6px 16px rgba(13,110,190,0.3); }
+    
+    @media(max-width: 900px) {
+      .dashboard-container { flex-direction: column; }
+      .dashboard-sidebar { width: 100%; box-sizing: border-box; }
+      .form-grid { grid-template-columns: 1fr; }
+      .dashboard-content { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  
+  <header class="dashboard-header">
+    <a href="../index.html" class="logo">
+      <img src="../assets/img/logo-icon.png" alt="Logo" />
+      LOJA DO DESBRAVADOR
+    </a>
+    <a href="../index.html" class="back"><i class="fas fa-arrow-left"></i> Volver a la Tienda</a>
+  </header>
+
+  <main class="user-dashboard">
+    <div class="dashboard-container">
+      
+      <!-- SIDEBAR -->
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-user">
+          <div class="avatar" id="userAvatar">U</div>
+          <h3 id="userName">Usuario</h3>
+          <p id="userEmail">correo@ejemplo.com</p>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="profile.html" class="active"><i class="fas fa-user"></i> Mi Perfil</a>
+          <a href="orders.html"><i class="fas fa-box"></i> Mis Pedidos</a>
+          <a href="wishlist.html"><i class="fas fa-heart"></i> Lista de Favoritos</a>
+          <a href="#" id="btnLogout" class="text-danger"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a>
+        </nav>
+      </aside>
+
+      <!-- CONTENT -->
+      <section class="dashboard-content">
+        <h2>Información Personal</h2>
+        <form id="profileForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Nombre Completo</label>
+              <input type="text" id="profName" placeholder="Ingresa tu nombre" required />
+            </div>
+            <div class="form-group">
+              <label>Teléfono</label>
+              <input type="tel" id="profPhone" placeholder="+57 300 000 0000" />
+            </div>
+            <div class="form-group full">
+              <label>Dirección de Envío Principal</label>
+              <input type="text" id="profAddress" placeholder="Ej. Calle 123 #45-67, Ciudad, País" />
+            </div>
+          </div>
+          <button type="submit" class="btn-save">Guardar Cambios</button>
+        </form>
+
+        <h2 style="margin-top:50px; border-top:2px solid #F4F6FA; padding-top:40px;">Seguridad</h2>
+        <form id="passwordForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Nueva Contraseña</label>
+              <input type="password" id="newPass" placeholder="••••••••" minlength="8" required />
+            </div>
+            <div class="form-group">
+              <label>Confirmar Contraseña</label>
+              <input type="password" id="confPass" placeholder="••••••••" minlength="8" required />
+            </div>
+          </div>
+          <button type="submit" class="btn-save" style="background:#1A1A2E;">Actualizar Contraseña</button>
+        </form>
+      </section>
+
+    </div>
+  </main>
+  
+  <script>
+    // Validar Sesión Local
+    const user = JSON.parse(localStorage.getItem('ld_user'));
+    if(!user) window.location.href = 'login.html';
+    
+    // Cargar Datos
+    document.getElementById('userName').textContent = user.name || 'Cliente Premium';
+    document.getElementById('userEmail').textContent = user.email;
+    document.getElementById('userAvatar').textContent = (user.name || user.email).charAt(0).toUpperCase();
+    
+    if(user.name) document.getElementById('profName').value = user.name;
+    if(user.phone) document.getElementById('profPhone').value = user.phone;
+    if(user.address) document.getElementById('profAddress').value = user.address;
+
+    // Actualizar Perfil
+    document.getElementById('profileForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      user.name = document.getElementById('profName').value;
+      user.phone = document.getElementById('profPhone').value;
+      user.address = document.getElementById('profAddress').value;
+      localStorage.setItem('ld_user', JSON.stringify(user));
+      
+      alert('Tu perfil ha sido actualizado correctamente.');
+      window.location.reload();
+    });
+
+    // Cerrar Sesión
+    document.getElementById('btnLogout').addEventListener('click', (e) => {
+      e.preventDefault();
+      localStorage.removeItem('ld_user');
+      window.location.href = 'login.html';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <script src="../assets/js/admin-guard.js"></script>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Categorías — Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/admin.css" />
+  <link rel="icon" href="../assets/img/logo-icon.png" type="image/png" />
+  <style>
+    /* ---- Category-specific styles ---- */
+    .cat-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin-bottom:24px; }
+    .cat-stat { background:#fff; border:1px solid #E2E2EA; border-radius:14px; padding:18px 20px; display:flex; align-items:center; gap:14px; }
+    .cat-stat-icon { width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.1rem; }
+    .cat-stat-info span { font-size:.78rem; color:#8C8C8C; }
+    .cat-stat-info strong { display:block; font-size:1.2rem; margin-top:2px; }
+
+    .cat-toolbar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:20px; flex-wrap:wrap; }
+    .cat-search { position:relative; }
+    .cat-search input { padding:10px 14px 10px 38px; border:2px solid #E2E2EA; border-radius:10px; width:260px; font-size:.85rem; outline:none; transition:.2s; }
+    .cat-search input:focus { border-color:#0D6EBE; box-shadow:0 0 0 3px rgba(13,110,190,.1); }
+    .cat-search i { position:absolute; left:12px; top:50%; transform:translateY(-50%); color:#B0B0C0; font-size:.85rem; }
+
+    .cat-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:16px; margin-bottom:24px; }
+    .cat-card { background:#fff; border:1px solid #E2E2EA; border-radius:14px; padding:20px; text-align:center; transition:.25s; position:relative; }
+    .cat-card:hover { border-color:#0D6EBE; box-shadow:0 6px 24px rgba(13,110,190,.08); transform:translateY(-2px); }
+    .cat-card-icon { width:54px; height:54px; border-radius:14px; display:flex; align-items:center; justify-content:center; margin:0 auto 12px; font-size:1.3rem; }
+    .cat-card-name { font-size:.92rem; font-weight:700; margin-bottom:4px; }
+    .cat-card-count { font-size:.78rem; color:#8C8C8C; }
+    .cat-card-actions { position:absolute; top:10px; right:10px; display:flex; gap:4px; opacity:0; transition:.2s; }
+    .cat-card:hover .cat-card-actions { opacity:1; }
+    .cat-card-actions button { width:30px; height:30px; border:none; border-radius:8px; cursor:pointer; font-size:.75rem; display:flex; align-items:center; justify-content:center; transition:.15s; }
+    .cat-card-actions .btn-edit { background:#E8F4FD; color:#0D6EBE; }
+    .cat-card-actions .btn-edit:hover { background:#0D6EBE; color:#fff; }
+    .cat-card-actions .btn-del { background:#FEE2E2; color:#EF4444; }
+    .cat-card-actions .btn-del:hover { background:#EF4444; color:#fff; }
+
+    /* Modal */
+    .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.5); backdrop-filter:blur(4px); z-index:200; align-items:center; justify-content:center; }
+    .modal-overlay.show { display:flex; }
+    .modal-box { background:#fff; border-radius:18px; padding:28px; width:100%; max-width:440px; animation:pdSlideUp .3s ease; }
+    .modal-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
+    .modal-header h3 { font-size:1rem; font-weight:700; display:flex; align-items:center; gap:10px; }
+    .modal-header h3 i { color:#0D6EBE; }
+    .modal-close { background:none; border:none; cursor:pointer; font-size:1.2rem; color:#8C8C8C; transition:.2s; width:34px; height:34px; border-radius:8px; display:flex; align-items:center; justify-content:center; }
+    .modal-close:hover { background:#F0F2F5; color:#1A1A2E; }
+    .m-field { margin-bottom:16px; }
+    .m-field label { display:block; font-size:.78rem; font-weight:600; color:#5A5A72; margin-bottom:6px; }
+    .m-field input, .m-field textarea, .m-field select { width:100%; padding:10px 14px; border:2px solid #E2E2EA; border-radius:10px; font-size:.85rem; outline:none; transition:.2s; font-family:'Inter',sans-serif; }
+    .m-field input:focus, .m-field textarea:focus { border-color:#0D6EBE; box-shadow:0 0 0 3px rgba(13,110,190,.1); }
+    .m-field textarea { resize:vertical; min-height:60px; }
+    .m-check { display:flex; align-items:center; gap:10px; margin-bottom:16px; }
+    .m-check input { width:18px; height:18px; accent-color:#0D6EBE; }
+    .m-actions { display:flex; gap:8px; margin-top:20px; }
+    .m-actions button { flex:1; padding:11px; border:none; border-radius:10px; font-weight:600; font-size:.87rem; cursor:pointer; transition:.2s; display:flex; align-items:center; justify-content:center; gap:8px; }
+    .m-btn-primary { background:#0D6EBE; color:#fff; }
+    .m-btn-primary:hover { background:#0956A0; }
+    .m-btn-cancel { background:#F0F2F5; color:#5A5A72; }
+    .m-btn-cancel:hover { background:#E2E2EA; }
+
+    /* Delete modal */
+    .del-modal-box { max-width:380px; text-align:center; }
+    .del-icon { width:64px; height:64px; border-radius:50%; background:#FEE2E2; color:#EF4444; font-size:1.6rem; display:flex; align-items:center; justify-content:center; margin:0 auto 16px; }
+    .del-modal-box h3 { font-size:1.05rem; margin-bottom:8px; }
+    .del-modal-box p { font-size:.87rem; color:#5A5A72; margin-bottom:20px; line-height:1.5; }
+    .del-name { font-weight:700; color:#1A1A2E; }
+    .m-btn-danger { background:#EF4444; color:#fff; }
+    .m-btn-danger:hover { background:#DC2626; }
+
+    /* Icon preview */
+    .icon-preview { display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:10px; background:#E8F4FD; color:#0D6EBE; font-size:1.1rem; margin-top:6px; }
+
+    /* Toast */
+    .toast { position:fixed; bottom:24px; right:24px; background:#1A1A2E; color:#fff; padding:14px 22px; border-radius:12px; font-size:.87rem; font-weight:500; display:flex; align-items:center; gap:10px; z-index:999; transform:translateY(80px); opacity:0; transition:.3s ease; box-shadow:0 8px 24px rgba(0,0,0,.2); }
+    .toast.show { transform:translateY(0); opacity:1; }
+    .toast.success { background:#22C55E; }
+    .toast.error { background:#EF4444; }
+    .toast i { font-size:1rem; }
+
+    @keyframes pdSlideUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+  </style>
+</head>
+<body class="admin-body">
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-logo"><img src="../assets/img/logo-icon.png" alt="Logo" /><span>Admin<br/>Panel</span></div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section">Principal</div>
+      <a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a>
+      <a href="products.html"><i class="fas fa-box-open"></i> Productos</a>
+      <a href="orders.html"><i class="fas fa-receipt"></i> Pedidos</a>
+      <a href="users.html"><i class="fas fa-users"></i> Usuarios</a>
+      <a href="inventory.html"><i class="fas fa-warehouse"></i> Inventario</a>
+      <div class="sidebar-section">Configuración</div>
+      <a href="categories.html" class="active"><i class="fas fa-tags"></i> Categorías</a>
+      <a href="reports.html"><i class="fas fa-chart-bar"></i> Reportes</a>
+      <a href="settings.html"><i class="fas fa-cog"></i> Configuración</a>
+      <a href="../index.html"><i class="fas fa-store"></i> Ver Tienda</a>
+    </nav>
+    <div class="sidebar-footer"><a href="../pages/login.html" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a></div>
+  </aside>
+  <main class="admin-main">
+    <header class="admin-topbar">
+      <div class="topbar-left">
+        <button id="sidebarToggle" style="background:none;border:none;cursor:pointer;font-size:1.1rem;color:#5A5A72;padding:4px;"><i class="fas fa-bars"></i></button>
+        <div><h2>Categorías</h2><div class="breadcrumb-admin">Admin / <span>Categorías</span></div></div>
+      </div>
+      <div class="topbar-right"><div class="admin-avatar">A</div></div>
+    </header>
+    <div class="admin-content">
+
+      <!-- Stats -->
+      <div class="cat-stats" id="catStats"></div>
+
+      <!-- Toolbar -->
+      <div class="cat-toolbar">
+        <div class="cat-search">
+          <i class="fas fa-search"></i>
+          <input type="text" placeholder="Buscar categoría..." id="catSearch" oninput="renderAll()" />
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <select id="catFilter" onchange="renderAll()" style="padding:10px 14px;border:2px solid #E2E2EA;border-radius:10px;font-size:.85rem;outline:none;">
+            <option value="all">Todas</option>
+            <option value="active">Activas</option>
+            <option value="inactive">Inactivas</option>
+          </select>
+          <button class="btn-admin primary" onclick="openModal()"><i class="fas fa-plus"></i> Nueva Categoría</button>
+        </div>
+      </div>
+
+      <!-- Grid -->
+      <div class="cat-grid" id="catGrid"></div>
+
+      <!-- Table -->
+      <div class="admin-card">
+        <div class="admin-card-header"><h3><i class="fas fa-tags" style="color:#0D6EBE;margin-right:8px;"></i>Listado de Categorías</h3></div>
+        <div style="overflow-x:auto;">
+          <table class="admin-table">
+            <thead><tr><th>Categoría</th><th>Icono</th><th>Descripción</th><th>Productos</th><th>Estado</th><th>Acciones</th></tr></thead>
+            <tbody id="catBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Create/Edit Modal -->
+  <div class="modal-overlay" id="catModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3><i class="fas fa-tags"></i> <span id="modalTitle">Nueva Categoría</span></h3>
+        <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+      </div>
+      <form id="catForm">
+        <div class="m-field">
+          <label>Nombre de la categoría *</label>
+          <input id="cName" type="text" required placeholder="Ej: Camisetas" />
+        </div>
+        <div class="m-field">
+          <label>Descripción</label>
+          <textarea id="cDesc" placeholder="Breve descripción de la categoría (opcional)"></textarea>
+        </div>
+        <div class="m-field">
+          <label>Icono (clase Font Awesome)</label>
+          <input id="cIcon" type="text" placeholder="fa-tshirt" oninput="updateIconPreview()" />
+          <div id="iconPreview" class="icon-preview" style="margin-top:8px;"><i class="fas fa-tag"></i></div>
+        </div>
+        <div class="m-check">
+          <input id="cStatus" type="checkbox" checked />
+          <label for="cStatus" style="font-size:.87rem;cursor:pointer;">Categoría activa</label>
+        </div>
+        <div class="m-actions">
+          <button type="button" class="m-btn-cancel" onclick="closeModal()">Cancelar</button>
+          <button type="submit" class="m-btn-primary"><i class="fas fa-save"></i> Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-overlay" id="delModal">
+    <div class="modal-box del-modal-box">
+      <div class="del-icon"><i class="fas fa-trash-alt"></i></div>
+      <h3>¿Eliminar categoría?</h3>
+      <p>Estás a punto de eliminar la categoría <span class="del-name" id="delCatName"></span>. Esta acción no se puede deshacer.</p>
+      <div class="m-actions">
+        <button class="m-btn-cancel" onclick="closeDelModal()">Cancelar</button>
+        <button class="m-btn-danger" id="delConfirmBtn"><i class="fas fa-trash"></i> Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toastMsg"></span></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+  <script src="../assets/js/supabase.js"></script>
+  <script src="../assets/js/admin-data.js"></script>
+  <script>
+    // ---- State ----
+    let cats = [];
+    let editingId = null;
+    let deletingId = null;
+    const iconColors = ['#0D6EBE','#22C55E','#F59E0B','#EF4444','#8B5CF6','#EC4899','#14B8A6','#F97316'];
+
+    function refresh() {
+      cats = DataManager.get(DB_KEYS.CATEGORIES);
+      renderAll();
+    }
+
+    // ---- Filter ----
+    function getFiltered() {
+      let list = [...cats];
+      const q = document.getElementById('catSearch').value.toLowerCase().trim();
+      const f = document.getElementById('catFilter').value;
+      if (q) list = list.filter(c => c.name.toLowerCase().includes(q));
+      if (f === 'active') list = list.filter(c => c.status);
+      if (f === 'inactive') list = list.filter(c => !c.status);
+      return list;
+    }
+
+    // ---- Render ----
+    function renderAll() { renderStats(); renderGrid(); renderTable(); }
+
+    function renderStats() {
+      const total = cats.length;
+      const active = cats.filter(c => c.status).length;
+      const inactive = total - active;
+      const products = cats.reduce((s, c) => s + (c.count || 0), 0);
+      document.getElementById('catStats').innerHTML = `
+        <div class="cat-stat">
+          <div class="cat-stat-icon" style="background:#E8F4FD;color:#0D6EBE;"><i class="fas fa-tags"></i></div>
+          <div class="cat-stat-info"><span>Total categorías</span><strong>${total}</strong></div>
+        </div>
+        <div class="cat-stat">
+          <div class="cat-stat-icon" style="background:#DCFCE7;color:#22C55E;"><i class="fas fa-check-circle"></i></div>
+          <div class="cat-stat-info"><span>Activas</span><strong>${active}</strong></div>
+        </div>
+        <div class="cat-stat">
+          <div class="cat-stat-icon" style="background:#FEE2E2;color:#EF4444;"><i class="fas fa-ban"></i></div>
+          <div class="cat-stat-info"><span>Inactivas</span><strong>${inactive}</strong></div>
+        </div>
+        <div class="cat-stat">
+          <div class="cat-stat-icon" style="background:#FEF3C7;color:#F59E0B;"><i class="fas fa-box-open"></i></div>
+          <div class="cat-stat-info"><span>Total productos</span><strong>${products}</strong></div>
+        </div>`;
+    }
+
+    function renderGrid() {
+      const list = getFiltered();
+      document.getElementById('catGrid').innerHTML = list.length ? list.map((c, i) => `
+        <div class="cat-card">
+          <div class="cat-card-actions">
+            <button class="btn-edit" onclick="event.stopPropagation();openModal(${c.id})" title="Editar"><i class="fas fa-pen"></i></button>
+            <button class="btn-del" onclick="event.stopPropagation();openDelModal(${c.id})" title="Eliminar"><i class="fas fa-trash"></i></button>
+          </div>
+          <div class="cat-card-icon" style="background:${iconColors[i % iconColors.length]}18;color:${iconColors[i % iconColors.length]};"><i class="fas ${c.icon || 'fa-tag'}"></i></div>
+          <div class="cat-card-name">${c.name}</div>
+          <div class="cat-card-count">${c.count || 0} productos</div>
+          ${c.desc ? `<div style="font-size:.75rem;color:#8C8C8C;margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${c.desc}</div>` : ''}
+          ${!c.status ? '<div style="margin-top:6px;"><span class="badge-status inactive">Inactiva</span></div>' : ''}
+        </div>`).join('') : '<div style="grid-column:1/-1;text-align:center;padding:40px;color:#8C8C8C;"><i class="fas fa-search" style="font-size:2rem;display:block;margin-bottom:10px;"></i>No se encontraron categorías</div>';
+    }
+
+    function renderTable() {
+      const list = getFiltered();
+      document.getElementById('catBody').innerHTML = list.map(c => `
+        <tr>
+          <td><div style="display:flex;align-items:center;gap:10px;">
+            <div style="width:34px;height:34px;border-radius:8px;background:#E8F4FD;color:#0D6EBE;display:flex;align-items:center;justify-content:center;font-size:.85rem;"><i class="fas ${c.icon || 'fa-tag'}"></i></div>
+            <strong>${c.name}</strong>
+          </div></td>
+          <td><code style="background:#F0F2F5;padding:2px 8px;border-radius:4px;font-size:.8rem;">${c.icon || 'fa-tag'}</code></td>
+          <td style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#5A5A72;font-size:.83rem;">${c.desc || '—'}</td>
+          <td style="text-align:center;">${c.count || 0}</td>
+          <td><span class="badge-status ${c.status ? 'active' : 'inactive'}">${c.status ? 'Activa' : 'Inactiva'}</span></td>
+          <td><div style="display:flex;gap:6px;">
+            <button class="btn-admin outline sm" onclick="openModal(${c.id})" title="Editar"><i class="fas fa-pen"></i></button>
+            <button class="btn-admin ${c.status ? 'danger' : 'success'} sm" onclick="toggleCat(${c.id})" title="${c.status ? 'Desactivar' : 'Activar'}"><i class="fas fa-${c.status ? 'ban' : 'check'}"></i></button>
+            <button class="btn-admin danger sm" onclick="openDelModal(${c.id})" title="Eliminar"><i class="fas fa-trash"></i></button>
+          </div></td>
+        </tr>`).join('');
+    }
+
+    // ---- CRUD ----
+    function toggleCat(id) {
+      const c = cats.find(x => x.id === id);
+      if (c) {
+        c.status = !c.status;
+        DataManager.update(DB_KEYS.CATEGORIES, c);
+        showToast(c.status ? `"${c.name}" activada` : `"${c.name}" desactivada`, 'success');
+      }
+    }
+
+    // Create / Edit Modal
+    function openModal(id = null) {
+      editingId = id;
+      document.getElementById('modalTitle').textContent = id ? 'Editar Categoría' : 'Nueva Categoría';
+      if (id) {
+        const c = cats.find(x => x.id === id);
+        document.getElementById('cName').value = c.name;
+        document.getElementById('cDesc').value = c.desc || '';
+        document.getElementById('cIcon').value = c.icon || '';
+        document.getElementById('cStatus').checked = c.status;
+      } else {
+        document.getElementById('catForm').reset();
+        document.getElementById('cStatus').checked = true;
+      }
+      updateIconPreview();
+      document.getElementById('catModal').classList.add('show');
+    }
+
+    function closeModal() {
+      document.getElementById('catModal').classList.remove('show');
+      editingId = null;
+    }
+
+    document.getElementById('catForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = {
+        name: document.getElementById('cName').value.trim(),
+        desc: document.getElementById('cDesc').value.trim(),
+        icon: document.getElementById('cIcon').value.trim() || 'fa-tag',
+        status: document.getElementById('cStatus').checked
+      };
+      if (editingId) {
+        data.id = editingId;
+        DataManager.update(DB_KEYS.CATEGORIES, data);
+        showToast(`"${data.name}" actualizada`, 'success');
+      } else {
+        data.id = Date.now();
+        data.count = 0;
+        DataManager.add(DB_KEYS.CATEGORIES, data);
+        showToast(`"${data.name}" creada`, 'success');
+      }
+      closeModal();
+    });
+
+    // Delete Modal
+    function openDelModal(id) {
+      deletingId = id;
+      const c = cats.find(x => x.id === id);
+      document.getElementById('delCatName').textContent = `"${c.name}"`;
+      document.getElementById('delModal').classList.add('show');
+    }
+
+    function closeDelModal() {
+      document.getElementById('delModal').classList.remove('show');
+      deletingId = null;
+    }
+
+    document.getElementById('delConfirmBtn').addEventListener('click', () => {
+      if (deletingId) {
+        const c = cats.find(x => x.id === deletingId);
+        const name = c ? c.name : '';
+        DataManager.delete(DB_KEYS.CATEGORIES, deletingId);
+        closeDelModal();
+        showToast(`"${name}" eliminada`, 'error');
+      }
+    });
+
+    // Close modals on backdrop click
+    document.getElementById('catModal').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeModal(); });
+    document.getElementById('delModal').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeDelModal(); });
+
+    // ---- Helpers ----
+    function updateIconPreview() {
+      const icon = document.getElementById('cIcon').value.trim() || 'fa-tag';
+      document.getElementById('iconPreview').innerHTML = `<i class="fas ${icon}"></i>`;
+    }
+
+    function showToast(msg, type = 'success') {
+      const t = document.getElementById('toast');
+      const ic = t.querySelector('i');
+      document.getElementById('toastMsg').textContent = msg;
+      t.className = 'toast ' + type;
+      ic.className = type === 'success' ? 'fas fa-check-circle' : 'fas fa-trash-alt';
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    // ---- Sync ----
+    window.addEventListener('storage', (e) => {
+      if (e.key === DB_KEYS.CATEGORIES || e.key === DB_KEYS.PRODUCTS) refresh();
+    });
+
+    window.addEventListener('ld_data_changed', (e) => {
+      if (e.detail?.key === DB_KEYS.CATEGORIES || e.detail?.key === DB_KEYS.PRODUCTS) refresh();
+    });
+
+    // ---- Init ----
+    initSidebarToggle(); adminLogout(); refresh();
+  </script>
+</body>
+</html>

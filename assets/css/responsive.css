@@ -1,0 +1,64 @@
+/* ============================================
+   RESPONSIVE BREAKPOINTS
+============================================ */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .hero-content { grid-template-columns: 1fr; text-align: center; }
+  .hero-text p { margin-left: auto; margin-right: auto; }
+  .hero-buttons { justify-content: center; }
+  .hero-visual { display: none; }
+  .hero-stats { justify-content: center; }
+
+  .features-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-main { grid-template-columns: repeat(2, 1fr); }
+  .promo-banner { grid-template-columns: 1fr; text-align: center; }
+  .products-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  :root { --header-h: 64px; }
+
+  .nav-links {
+    position: fixed;
+    top: var(--header-h);
+    left: 0; right: 0;
+    background: var(--white);
+    flex-direction: column;
+    padding: var(--sp-6);
+    gap: var(--sp-4);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-120%);
+    transition: transform var(--duration) var(--ease);
+    z-index: 999;
+  }
+  .nav-links.open { transform: translateY(0); }
+
+  .menu-toggle { display: flex; }
+
+  .search-bar { display: none; }
+
+  .hero { min-height: 70vh; }
+  .hero-stats { grid-template-columns: repeat(3, 1fr); gap: var(--sp-4); }
+
+  .features-grid { grid-template-columns: 1fr; }
+  .footer-main { grid-template-columns: 1fr; gap: var(--sp-8); }
+  .footer-bottom { flex-direction: column; gap: var(--sp-3); text-align: center; }
+
+  .section { padding: var(--sp-12) 0; }
+  .section-header { flex-direction: column; gap: var(--sp-3); text-align: center; }
+
+  .newsletter-form { flex-direction: column; }
+  .promo-banner { padding: var(--sp-10) var(--sp-6); }
+  .products-grid { grid-template-columns: repeat(2, 1fr); gap: var(--sp-4); }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+  .products-grid { grid-template-columns: 1fr; }
+  .hero-stats .stat-number { font-size: 1.2rem; }
+  .categories-grid { gap: var(--sp-3); }
+  .category-card { min-width: 110px; padding: var(--sp-4) var(--sp-3); }
+}

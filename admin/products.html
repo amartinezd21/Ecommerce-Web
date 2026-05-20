@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <script src="../assets/js/admin-guard.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Productos — Admin Loja do Desbravador</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/admin.css" />
+  <link rel="icon" href="../assets/img/logo-icon.png" type="image/png" />
+</head>
+
+<body class="admin-body">
+  <!-- SIDEBAR -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="sidebar-logo"><img src="../assets/img/logo-icon.png" alt="Logo" /><span>Admin<br />Panel</span></div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section">Principal</div>
+      <a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a>
+      <a href="products.html" class="active"><i class="fas fa-box-open"></i> Productos</a>
+      <a href="orders.html"><i class="fas fa-receipt"></i> Pedidos</a>
+      <a href="users.html"><i class="fas fa-users"></i> Usuarios</a>
+      <a href="inventory.html"><i class="fas fa-warehouse"></i> Inventario</a>
+      <div class="sidebar-section">Configuración</div>
+      <a href="categories.html"><i class="fas fa-tags"></i> Categorías</a>
+      <a href="reports.html"><i class="fas fa-chart-bar"></i> Reportes</a>
+      <a href="settings.html"><i class="fas fa-cog"></i> Configuración</a>
+      <a href="../index.html"><i class="fas fa-store"></i> Ver Tienda</a>
+    </nav>
+    <div class="sidebar-footer"><a href="../pages/login.html" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Cerrar
+        Sesión</a></div>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-topbar">
+      <div class="topbar-left">
+        <button id="sidebarToggle"
+          style="background:none;border:none;cursor:pointer;font-size:1.1rem;color:#5A5A72;padding:4px;"><i
+            class="fas fa-bars"></i></button>
+        <div>
+          <h2>Productos</h2>
+          <div class="breadcrumb-admin">Admin / <span>Productos</span></div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-badge"><i class="fas fa-bell"></i><span class="dot"></span></div>
+        <div class="admin-avatar">A</div>
+      </div>
+    </header>
+
+    <div class="admin-content">
+      <!-- Toolbar -->
+      <div
+        style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <div style="position:relative;">
+            <i class="fas fa-search"
+              style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#8C8C8C;font-size:.8rem;"></i>
+            <input id="searchProduct" type="text" placeholder="Buscar producto..."
+              style="padding:8px 12px 8px 34px;border:2px solid #E2E2EA;border-radius:8px;font-size:.85rem;outline:none;width:220px;"
+              oninput="filterProducts()" />
+          </div>
+          <select id="filterCat"
+            style="padding:8px 14px;border:2px solid #E2E2EA;border-radius:8px;font-size:.85rem;outline:none;"
+            onchange="filterProducts()">
+            <option value="">Todas las categorías</option>
+            <option>Camisetas</option>
+            <option>Chaquetas</option>
+            <option>Calzado</option>
+            <option>Accesorios</option>
+            <option>Gorras</option>
+            <option>Bolsos</option>
+            <option>Relojes</option>
+            <option>Joyería</option>
+          </select>
+        </div>
+        <button class="btn-admin primary" onclick="openModal()"><i class="fas fa-plus"></i> Nuevo Producto</button>
+      </div>
+
+      <!-- Stats row -->
+      <div class="stats-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:20px;">
+        <div class="stat-card">
+          <div class="stat-card-header"><label>Total</label>
+            <div class="stat-icon"><i class="fas fa-box"></i></div>
+          </div>
+          <div class="stat-value">8</div>
+        </div>
+        <div class="stat-card success">
+          <div class="stat-card-header"><label>Activos</label>
+            <div class="stat-icon success"><i class="fas fa-check"></i></div>
+          </div>
+          <div class="stat-value">6</div>
+        </div>
+        <div class="stat-card danger">
+          <div class="stat-card-header"><label>Agotados</label>
+            <div class="stat-icon danger"><i class="fas fa-exclamation"></i></div>
+          </div>
+          <div class="stat-value">2</div>
+        </div>
+        <div class="stat-card warning">
+          <div class="stat-card-header"><label>Stock Bajo</label>
+            <div class="stat-icon warning"><i class="fas fa-arrow-down"></i></div>
+          </div>
+          <div class="stat-value">1</div>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="admin-card">
+        <div class="admin-card-header">
+          <h3><i class="fas fa-box-open" style="color:#0D6EBE;margin-right:8px;"></i>Listado de Productos</h3>
+          <span id="productCount" style="font-size:.8rem;color:#8C8C8C;"></span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th>Categoría</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="productsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL Nuevo/Editar Producto -->
+  <div id="productModal"
+    style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;align-items:center;justify-content:center;">
+    <div
+      style="background:#fff;border-radius:16px;padding:32px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+        <h3 style="font-family:'Azonix',sans-serif;font-size:1rem;" id="modalTitle">Nuevo Producto</h3>
+        <button onclick="closeModal()"
+          style="background:none;border:none;cursor:pointer;font-size:1.2rem;color:#8C8C8C;"><i
+            class="fas fa-times"></i></button>
+      </div>
+      <form id="productForm">
+        <div style="display:grid;gap:16px;">
+          <div>
+            <label style="font-size:.8rem;font-weight:600;color:#5A5A72;display:block;margin-bottom:6px;">Nombre
+              *</label>
+            <input id="fName" type="text" required
+              style="width:100%;padding:10px 14px;border:2px solid #E2E2EA;border-radius:8px;font-size:.875rem;outline:none;" />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div>
+              <label style="font-size:.8rem;font-weight:600;color:#5A5A72;display:block;margin-bottom:6px;">Precio
+                *</label>
+              <input id="fPrice" type="number" required min="0"
+                style="width:100%;padding:10px 14px;border:2px solid #E2E2EA;border-radius:8px;font-size:.875rem;outline:none;" />
+            </div>
+            <div>
+              <label style="font-size:.8rem;font-weight:600;color:#5A5A72;display:block;margin-bottom:6px;">Stock
+                *</label>
+              <input id="fStock" type="number" required min="0"
+                style="width:100%;padding:10px 14px;border:2px solid #E2E2EA;border-radius:8px;font-size:.875rem;outline:none;" />
+            </div>
+          </div>
+          <div>
+            <label style="font-size:.8rem;font-weight:600;color:#5A5A72;display:block;margin-bottom:6px;">Categoría
+              *</label>
+            <select id="fCategory" required
+              style="width:100%;padding:10px 14px;border:2px solid #E2E2EA;border-radius:8px;font-size:.875rem;outline:none;">
+              <option value="">Seleccionar...</option>
+              <option>Camisetas</option>
+              <option>Chaquetas</option>
+              <option>Calzado</option>
+              <option>Accesorios</option>
+              <option>Gorras</option>
+              <option>Bolsos</option>
+              <option>Relojes</option>
+              <option>Joyería</option>
+            </select>
+          </div>
+          <div>
+            <label
+              style="font-size:.8rem;font-weight:600;color:#5A5A72;display:block;margin-bottom:6px;">Descripción</label>
+            <textarea id="fDesc" rows="3"
+              style="width:100%;padding:10px 14px;border:2px solid #E2E2EA;border-radius:8px;font-size:.875rem;outline:none;resize:vertical;"></textarea>
+          </div>
+          <div>
+            <label style="font-size:.8rem;font-weight:600;color:#5A5A72;display:block;margin-bottom:6px;">Imagen del
+              producto</label>
+            <!-- Upload zone -->
+            <div id="uploadZone" onclick="document.getElementById('fImageFile').click()"
+              style="border:2px dashed #E2E2EA;border-radius:12px;padding:24px;text-align:center;cursor:pointer;transition:.2s;background:#FAFAFA;"
+              onmouseover="this.style.borderColor='#0D6EBE';this.style.background='#F0F7FF'"
+              onmouseout="this.style.borderColor='#E2E2EA';this.style.background='#FAFAFA'"
+              ondragover="event.preventDefault();this.style.borderColor='#0D6EBE';this.style.background='#F0F7FF'"
+              ondragleave="this.style.borderColor='#E2E2EA';this.style.background='#FAFAFA'"
+              ondrop="event.preventDefault();handleFileDrop(event)">
+              <div id="uploadPlaceholder">
+                <i class="fas fa-cloud-upload-alt"
+                  style="font-size:2rem;color:#0D6EBE;margin-bottom:8px;display:block;"></i>
+                <p style="font-size:.85rem;color:#5A5A72;margin-bottom:4px;font-weight:600;">Haz clic o arrastra una
+                  imagen aquí</p>
+                <small style="color:#8C8C8C;">JPG, PNG o WEBP — máx 5MB</small>
+              </div>
+              <div id="uploadPreview" style="display:none;">
+                <img id="previewImg" src="" alt="Preview"
+                  style="max-height:120px;border-radius:8px;object-fit:contain;" />
+                <p id="previewName" style="font-size:.8rem;color:#8C8C8C;margin-top:8px;"></p>
+              </div>
+            </div>
+            <input id="fImageFile" type="file" accept="image/*" style="display:none;"
+              onchange="handleFileSelect(event)" />
+            <input id="fImage" type="hidden" />
+            <!-- URL fallback -->
+            <div style="margin-top:8px;">
+              <details style="cursor:pointer;">
+                <summary style="font-size:.78rem;color:#8C8C8C;">O pegar URL de imagen</summary>
+                <input id="fImageUrl" type="url" placeholder="https://..."
+                  style="width:100%;padding:8px 12px;border:2px solid #E2E2EA;border-radius:8px;font-size:.82rem;outline:none;margin-top:6px;"
+                  oninput="handleUrlInput(this.value)" />
+              </details>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <input id="fStatus" type="checkbox" checked style="width:18px;height:18px;accent-color:#0D6EBE;" />
+            <label for="fStatus" style="font-size:.875rem;font-weight:500;cursor:pointer;">Producto activo</label>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:24px;">
+          <button type="submit" class="btn-admin primary" style="flex:1;padding:12px;">Guardar Producto</button>
+          <button type="button" class="btn-admin outline" onclick="closeModal()"
+            style="padding:12px 20px;">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+  <script src="../assets/js/supabase.js"></script>
+  <script src="../assets/js/admin-data.js"></script>
+  <script>
+    let products = [];
+    let editingId = null;
+
+    /* ---- INIT ---- */
+    document.addEventListener('DOMContentLoaded', () => {
+      loadCategories();
+      refreshProducts();
+      initSidebarToggle();
+      adminLogout();
+
+      // Real-time listeners
+      window.addEventListener('ld_data_changed', refreshProducts);
+      window.addEventListener('storage', refreshProducts);
+    });
+
+    function loadCategories() {
+      const categories = DataManager.get(DB_KEYS.CATEGORIES);
+      const filterSelect = document.getElementById('filterCat');
+      const formSelect = document.getElementById('fCategory');
+
+      const options = categories.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+      filterSelect.innerHTML = '<option value="">Todas las categorías</option>' + options;
+      formSelect.innerHTML = '<option value="">Seleccionar...</option>' + options;
+    }
+
+    function refreshProducts() {
+      products = DataManager.get(DB_KEYS.PRODUCTS);
+      loadCategories();
+      updateStats();
+      filterProducts();
+    }
+
+    function updateStats() {
+      const total = products.length;
+      const active = products.filter(p => p.status).length;
+      const outOfStock = products.filter(p => p.stock === 0).length;
+      const lowStock = products.filter(p => p.stock > 0 && p.stock < 5).length;
+
+      document.querySelector('.stat-card:nth-child(1) .stat-value').textContent = total;
+      document.querySelector('.stat-card:nth-child(2) .stat-value').textContent = active;
+      document.querySelector('.stat-card:nth-child(3) .stat-value').textContent = outOfStock;
+      document.querySelector('.stat-card:nth-child(4) .stat-value').textContent = lowStock;
+    }
+
+    /* ---- File Upload Helpers ---- */
+    async function processFile(file) {
+      if (!file || !file.type.startsWith("image/")) {
+        showToast("Por favor selecciona una imagen válida", "danger");
+        return;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        showToast("La imagen es muy pesada (máx 5MB)", "warning");
+        return;
+      }
+      showToast("☁️ Subiendo imagen a la nube...", "info");
+      if (typeof CloudSync !== "undefined" && typeof supabaseClient !== "undefined" && supabaseClient) {
+        const url = await CloudSync.uploadImage(file, "products");
+        if (url) {
+          document.getElementById("fImage").value = url;
+          document.getElementById("uploadPlaceholder").style.display = "none";
+          document.getElementById("uploadPreview").style.display = "block";
+          document.getElementById("previewImg").src = url;
+          document.getElementById("previewName").textContent = file.name;
+          showToast("✅ Imagen subida con éxito", "success");
+        } else {
+          showToast("❌ Error al subir. Verifica el Bucket en Supabase.", "danger");
+        }
+      } else {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const dataUrl = e.target.result;
+          document.getElementById("fImage").value = dataUrl;
+          document.getElementById("uploadPlaceholder").style.display = "none";
+          document.getElementById("uploadPreview").style.display = "block";
+          document.getElementById("previewImg").src = dataUrl;
+          document.getElementById("previewName").textContent = file.name;
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function handleFileSelect(e) { processFile(e.target.files[0]); }
+    function handleFileDrop(e) { processFile(e.dataTransfer.files[0]); }
+    function handleUrlInput(url) {
+      if (url) {
+        document.getElementById('fImage').value = url;
+        document.getElementById('uploadPlaceholder').style.display = 'none';
+        document.getElementById('uploadPreview').style.display = 'block';
+        document.getElementById('previewImg').src = url;
+        document.getElementById('previewName').textContent = 'URL externa';
+      }
+    }
+
+    function resetUploadZone() {
+      document.getElementById('fImage').value = '';
+      document.getElementById('fImageFile').value = '';
+      document.getElementById('uploadPlaceholder').style.display = 'block';
+      document.getElementById('uploadPreview').style.display = 'none';
+      document.getElementById('previewImg').src = '';
+      document.getElementById('previewName').textContent = '';
+      const urlInput = document.getElementById('fImageUrl');
+      if (urlInput) urlInput.value = '';
+    }
+
+    /* ---- Render ---- */
+    function renderProducts(list) {
+      const body = document.getElementById('productsBody');
+      document.getElementById('productCount').textContent = list.length + ' productos';
+
+      if (list.length === 0) {
+        body.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:40px;color:#8C8C8C;">
+          <i class="fas fa-search" style="font-size:2rem;display:block;margin-bottom:10px;opacity:.3;"></i>
+          No se encontraron productos
+        </td></tr>`;
+        return;
+      }
+
+      body.innerHTML = list.map(p => `
+        <tr>
+          <td><div class="product-cell"><img src="${p.image || '../assets/img/placeholder.png'}" class="product-thumb" /><div><strong>${p.name}</strong><small>#${p.id}</small></div></div></td>
+          <td><span class="badge-cat">${p.category}</span></td>
+          <td style="font-weight:600;color:#0D6EBE;">$${p.price.toLocaleString('es-CO')}</td>
+          <td><span style="color:${p.stock === 0 ? '#EF4444' : p.stock < 5 ? '#F59E0B' : '#22C55E'};font-weight:700;">${p.stock === 0 ? 'Agotado' : p.stock + ' uds'}</span></td>
+          <td><span class="badge-status ${p.status ? 'active' : 'inactive'}">${p.status ? 'Activo' : 'Inactivo'}</span></td>
+          <td><div style="display:flex;gap:6px;">
+            <button class="btn-admin outline sm" onclick="editProduct(${p.id})"><i class="fas fa-pen"></i></button>
+            <button class="btn-admin danger sm" onclick="deleteProduct(${p.id})"><i class="fas fa-trash"></i></button>
+          </div></td>
+        </tr>`).join('');
+    }
+
+    function filterProducts() {
+      const q = document.getElementById('searchProduct').value.toLowerCase();
+      const cat = document.getElementById('filterCat').value;
+      renderProducts(products.filter(p =>
+        p.name.toLowerCase().includes(q) && (!cat || p.category === cat)
+      ));
+    }
+
+    function openModal(id = null) {
+      editingId = id;
+      const modal = document.getElementById('productModal');
+      modal.style.display = 'flex';
+      resetUploadZone();
+      
+      if (id) {
+        const p = products.find(x => x.id === id);
+        document.getElementById('modalTitle').textContent = 'Editar Producto';
+        document.getElementById('fName').value = p.name;
+        document.getElementById('fPrice').value = p.price;
+        document.getElementById('fStock').value = p.stock;
+        document.getElementById('fCategory').value = p.category;
+        document.getElementById('fDesc').value = p.desc || '';
+        document.getElementById('fStatus').checked = p.status;
+        if (p.image) {
+          document.getElementById('fImage').value = p.image;
+          document.getElementById('uploadPlaceholder').style.display = 'none';
+          document.getElementById('uploadPreview').style.display = 'block';
+          document.getElementById('previewImg').src = p.image;
+          document.getElementById('previewName').textContent = 'Imagen actual';
+        }
+      } else {
+        document.getElementById('modalTitle').textContent = 'Nuevo Producto';
+        document.getElementById('productForm').reset();
+        document.getElementById('fStatus').checked = true;
+      }
+    }
+
+    function closeModal() { document.getElementById('productModal').style.display = 'none'; }
+    function editProduct(id) { openModal(id); }
+
+    function deleteProduct(id) {
+      if (confirm('¿Estás seguro de eliminar este producto? Esta acción no se puede deshacer.')) {
+        const success = DataManager.delete(DB_KEYS.PRODUCTS, id);
+        if (success) showToast('Producto eliminado correctamente');
+      }
+    }
+
+    document.getElementById('productForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = {
+        name: document.getElementById('fName').value.trim(),
+        price: parseFloat(document.getElementById('fPrice').value),
+        stock: parseInt(document.getElementById('fStock').value),
+        category: document.getElementById('fCategory').value,
+        desc: document.getElementById('fDesc').value,
+        image: document.getElementById('fImage').value || 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop',
+        status: document.getElementById('fStatus').checked
+      };
+
+      // Validate category
+      if (!data.category) {
+        showToast('Por favor selecciona una categoría', 'danger');
+        return;
+      }
+
+      let saved = false;
+      if (editingId) {
+        data.id = editingId;
+        saved = DataManager.update(DB_KEYS.PRODUCTS, data);
+        if (saved) showToast('Producto actualizado');
+      } else {
+        data.id = Date.now();
+        const result = DataManager.add(DB_KEYS.PRODUCTS, data);
+        saved = !!result;
+        if (saved) showToast('Producto creado con éxito');
+      }
+
+      if (saved) closeModal();
+      else showToast('Error al guardar el producto.', 'danger');
+    });
+
+    // Close modals on backdrop click
+    document.getElementById('productModal').addEventListener('click', (e) => { if (e.target === e.currentTarget) closeModal(); });
+
+    // Simple toast for feedback
+    function showToast(msg, type='success') {
+      const toast = document.createElement('div');
+      toast.className = `toast toast-${type}`;
+      toast.style = `position:fixed;bottom:20px;right:20px;background:${type==='success'?'#22C55E':'#EF4444'};color:white;padding:12px 24px;border-radius:8px;z-index:1000;box-shadow:0 4px 12px rgba(0,0,0,.15);font-weight:500;animation:slideIn .3s ease forwards;`;
+      toast.innerHTML = `<i class="fas ${type==='success'?'fa-check-circle':'fa-exclamation-circle'}" style="margin-right:8px;"></i> ${msg}`;
+      document.body.appendChild(toast);
+      setTimeout(() => {
+        toast.style.animation = 'slideOut .3s ease forwards';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+  </script>
+  <style>
+    @keyframes slideIn {
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideOut {
+      from {
+        transform: translateX(0);
+        opacity: 1;
+      }
+
+      to {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+    }
+
+    .badge-cat {
+      background: #F0F7FF;
+      color: #0D6EBE;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: .75rem;
+      font-weight: 600;
+    }
+  </style>
+</body>
+
+</html>
